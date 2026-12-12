@@ -1,0 +1,200 @@
+{
+  "python": "3.12.13",
+  "platform": [
+    "Darwin",
+    "arm64"
+  ],
+  "repeats": 3,
+  "absolute_tolerance": 1e-09,
+  "model": {
+    "intercept": 0.2,
+    "lags": [
+      [
+        1,
+        0.4
+      ],
+      [
+        7,
+        -0.15
+      ]
+    ],
+    "rolling": [
+      3,
+      0.35
+    ],
+    "difference": true
+  },
+  "h": 3,
+  "cases": [
+    {
+      "lengths": [
+        29,
+        32,
+        35
+      ],
+      "targets": 66,
+      "frozen_mismatches": 63,
+      "first_failure": {
+        "series": "a",
+        "origin": 8,
+        "target": 11,
+        "value": 26.166061385427447,
+        "full": 26.166061385427447,
+        "frozen": 26.543313212752466
+      },
+      "online_max_abs_error": 1.1368683772161603e-13,
+      "online": {
+        "history_rows": 87,
+        "scaler_rows": 84,
+        "standardized_rows": 462,
+        "model_steps": 198,
+        "boundary_rows": 0,
+        "median_ms": 0.109
+      },
+      "recompute": {
+        "history_rows": 1230,
+        "scaler_rows": 1164,
+        "standardized_rows": 0,
+        "model_steps": 198,
+        "boundary_rows": 0,
+        "median_ms": 0.659
+      }
+    },
+    {
+      "lengths": [
+        61,
+        64,
+        67
+      ],
+      "targets": 162,
+      "frozen_mismatches": 159,
+      "first_failure": {
+        "series": "a",
+        "origin": 8,
+        "target": 11,
+        "value": 26.166061385427447,
+        "full": 26.166061385427447,
+        "frozen": 26.543313212752466
+      },
+      "online_max_abs_error": 1.1368683772161603e-13,
+      "online": {
+        "history_rows": 183,
+        "scaler_rows": 180,
+        "standardized_rows": 1134,
+        "model_steps": 486,
+        "boundary_rows": 0,
+        "median_ms": 0.261
+      },
+      "recompute": {
+        "history_rows": 5598,
+        "scaler_rows": 5436,
+        "standardized_rows": 0,
+        "model_steps": 486,
+        "boundary_rows": 0,
+        "median_ms": 1.958
+      }
+    },
+    {
+      "lengths": [
+        125,
+        128,
+        131
+      ],
+      "targets": 354,
+      "frozen_mismatches": 351,
+      "first_failure": {
+        "series": "a",
+        "origin": 8,
+        "target": 11,
+        "value": 26.166061385427447,
+        "full": 26.166061385427447,
+        "frozen": 26.543313212752466
+      },
+      "online_max_abs_error": 5.684341886080802e-14,
+      "online": {
+        "history_rows": 375,
+        "scaler_rows": 372,
+        "standardized_rows": 2478,
+        "model_steps": 1062,
+        "boundary_rows": 0,
+        "median_ms": 0.568
+      },
+      "recompute": {
+        "history_rows": 23550,
+        "scaler_rows": 23196,
+        "standardized_rows": 0,
+        "model_steps": 1062,
+        "boundary_rows": 0,
+        "median_ms": 5.84
+      }
+    },
+    {
+      "lengths": [
+        253,
+        256,
+        259
+      ],
+      "targets": 738,
+      "frozen_mismatches": 735,
+      "first_failure": {
+        "series": "a",
+        "origin": 8,
+        "target": 11,
+        "value": 26.166061385427447,
+        "full": 26.166061385427447,
+        "frozen": 26.543313212752466
+      },
+      "online_max_abs_error": 2.2737367544323206e-13,
+      "online": {
+        "history_rows": 759,
+        "scaler_rows": 756,
+        "standardized_rows": 5166,
+        "model_steps": 2214,
+        "boundary_rows": 0,
+        "median_ms": 1.182
+      },
+      "recompute": {
+        "history_rows": 96318,
+        "scaler_rows": 95580,
+        "standardized_rows": 0,
+        "model_steps": 2214,
+        "boundary_rows": 0,
+        "median_ms": 17.958
+      }
+    },
+    {
+      "lengths": [
+        509,
+        512,
+        515
+      ],
+      "targets": 1506,
+      "frozen_mismatches": 1503,
+      "first_failure": {
+        "series": "a",
+        "origin": 8,
+        "target": 11,
+        "value": 26.166061385427447,
+        "full": 26.166061385427447,
+        "frozen": 26.543313212752466
+      },
+      "online_max_abs_error": 5.684341886080802e-14,
+      "online": {
+        "history_rows": 1527,
+        "scaler_rows": 1524,
+        "standardized_rows": 10542,
+        "model_steps": 4518,
+        "boundary_rows": 0,
+        "median_ms": 2.382
+      },
+      "recompute": {
+        "history_rows": 389310,
+        "scaler_rows": 387804,
+        "standardized_rows": 0,
+        "model_steps": 4518,
+        "boundary_rows": 0,
+        "median_ms": 61.116
+      }
+    }
+  ]
+}

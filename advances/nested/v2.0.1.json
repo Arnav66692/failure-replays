@@ -1,0 +1,68 @@
+{
+  "duckdb": "v2.0.1",
+  "revision": "8d78114e90",
+  "pair_0_month_1_forty_days": {
+    "scalar": [
+      0,
+      1
+    ],
+    "wrapped_scalar": [
+      0,
+      1
+    ],
+    "tagged": [
+      1,
+      0
+    ],
+    "native_min": "40 days",
+    "native_max": "1 month",
+    "keyed_min": "1 month",
+    "keyed_max": "40 days"
+  },
+  "demo": {
+    "native_id": null,
+    "lost_tag_id": 30,
+    "corrected_id": 10,
+    "tag": "standard",
+    "original_value": "1 month"
+  },
+  "controls": {
+    "scalar_lt": true,
+    "union_lt": true,
+    "year_equals_360_days": true,
+    "epoch_year_days": 365.25,
+    "mixed_sign_equality": true,
+    "tagged_null_equality": null
+  },
+  "panel": {
+    "rules": 33,
+    "requests": 97,
+    "keys_checked": 130,
+    "misplaced_ids": {
+      "union": {
+        "native": 18,
+        "key": 0
+      },
+      "struct": {
+        "native": 18,
+        "key": 0
+      },
+      "list": {
+        "native": 18,
+        "key": 0
+      },
+      "array": {
+        "native": 18,
+        "key": 0
+      }
+    },
+    "matches": 92,
+    "no_match": 5,
+    "lookup_mismatches": 0,
+    "baselines": {
+      "non_null_requests": 94,
+      "native_mismatches": 36,
+      "unguarded_null_hits": []
+    }
+  }
+}

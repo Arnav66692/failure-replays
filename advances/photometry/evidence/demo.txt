@@ -1,0 +1,3 @@
+Generated samples, unadapted Gaia after TESS export {'original_adapter': 'Invalid, missing or duplicate field ID', 'unrecognized': 6, 'convertible': 0, 'read_warnings': 0}
+gaia 6 convertible rate fields
+tess 6 convertible rate fields

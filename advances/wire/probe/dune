@@ -1,0 +1,4 @@
+(executable
+ (name wire_probe)
+ (modes exe js)
+ (libraries bin_prot))

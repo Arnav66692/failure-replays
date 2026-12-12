@@ -1,0 +1,590 @@
+{
+  "seed": 1371602926,
+  "cases": 768,
+  "inputSha256": "9f8d0c39c2261462eb8fae2f97af808542f00bd12004e6dad85585cea6cc3ce1",
+  "toolchain": {
+    "platform": "darwin-arm64",
+    "ocamlopt": "5.3.0",
+    "dune": "3.25.0",
+    "jsOfOcaml": "6.5.0",
+    "node": "v26.13.0"
+  },
+  "library": "2cd58a8cd74b5fa1f28d63cbc4deaf6665b82525",
+  "developmentRuntime": "13a8eb43ed2ed6b3bb48ecd12a9f85996a3fc6fa",
+  "builds": {
+    "release-original": {
+      "runtimeSha256": "20717f9da32523122e516f88585f7ffd3942b7529c19b1d9d9486816d3c1181c",
+      "native": {
+        "sha256": "ef38b7795c56687a75f858464231326dc9946e73e3dbde8e2a8567d30bc84da2",
+        "passed": 768,
+        "failed": 0,
+        "byKind": {
+          "bytes": {
+            "cases": 256,
+            "failed": 0
+          },
+          "string": {
+            "cases": 256,
+            "failed": 0
+          },
+          "nested": {
+            "cases": 256,
+            "failed": 0
+          }
+        },
+        "errors": {},
+        "fillSensitivePairs": 0
+      },
+      "js": {
+        "sha256": "7d5f17f3daacf45344ef2f7544b3a8292e2a11e5269e666c202c0b8b2ec2b347",
+        "passed": 264,
+        "failed": 504,
+        "byKind": {
+          "bytes": {
+            "cases": 256,
+            "failed": 253
+          },
+          "string": {
+            "cases": 256,
+            "failed": 0
+          },
+          "nested": {
+            "cases": 256,
+            "failed": 251
+          }
+        },
+        "errors": {
+          "destination": 504,
+          "decoded": 504
+        },
+        "fillSensitivePairs": 253
+      },
+      "different": 504,
+      "nativeReadingJS": {
+        "changed": 504,
+        "sha256": "7932e798b07e17d77d5749485ddf1d0129a8af655f65b9aa40a0b3d33d7565f9"
+      },
+      "traces": [
+        {
+          "id": "bytes-001-a",
+          "size": "2",
+          "writeStop": "2",
+          "destination": "01ff",
+          "readStop": "2",
+          "decoded": "ff",
+          "source": "00",
+          "referenceStop": "2",
+          "referenceDecoded": "00",
+          "truncation": "short",
+          "start": 0,
+          "suffix": 0,
+          "fill": "ff",
+          "expectedWire": "0100",
+          "nativeDestination": "0100",
+          "nativeDecodedJS": "ff"
+        },
+        {
+          "id": "bytes-001-b",
+          "size": "2",
+          "writeStop": "2",
+          "destination": "0100",
+          "readStop": "2",
+          "decoded": "00",
+          "source": "00",
+          "referenceStop": "2",
+          "referenceDecoded": "00",
+          "truncation": "short",
+          "start": 0,
+          "suffix": 0,
+          "fill": "00",
+          "expectedWire": "0100",
+          "nativeDestination": "0100",
+          "nativeDecodedJS": "00"
+        },
+        {
+          "id": "string-001-a",
+          "size": "2",
+          "writeStop": "2",
+          "destination": "0100",
+          "readStop": "2",
+          "decoded": "00",
+          "source": "00",
+          "referenceStop": "2",
+          "referenceDecoded": "00",
+          "truncation": "short",
+          "start": 0,
+          "suffix": 0,
+          "fill": "ff",
+          "expectedWire": "0100",
+          "nativeDestination": "0100",
+          "nativeDecodedJS": "00"
+        },
+        {
+          "id": "nested-001-a",
+          "size": "12",
+          "writeStop": "12",
+          "destination": "fe7fff03000101ff0100015a",
+          "readStop": "12",
+          "decoded": "-129:-,+ff,+:5a",
+          "source": "-129:-,+00,+:5a",
+          "referenceStop": "12",
+          "referenceDecoded": "-129:-,+00,+:5a",
+          "truncation": "short",
+          "start": 0,
+          "suffix": 0,
+          "fill": "ff",
+          "expectedWire": "fe7fff03000101000100015a",
+          "nativeDestination": "fe7fff03000101000100015a",
+          "nativeDecodedJS": "-129:-,+ff,+:5a"
+        },
+        {
+          "id": "bytes-003-a",
+          "size": "4",
+          "writeStop": "5",
+          "destination": "2e032e2e2e2e",
+          "readStop": "5",
+          "decoded": "2e2e2e",
+          "source": "4100ff",
+          "referenceStop": "5",
+          "referenceDecoded": "4100ff",
+          "truncation": "short",
+          "start": 1,
+          "suffix": 1,
+          "fill": "2e",
+          "expectedWire": "034100ff",
+          "nativeDestination": "2e034100ff2e",
+          "nativeDecodedJS": "2e2e2e"
+        }
+      ]
+    },
+    "release-repaired": {
+      "runtimeSha256": "e789cc1f2ae0611c2ac9cb12ea1a941f0bc787373bbf453bf34295d0776daa40",
+      "native": {
+        "sha256": "ef38b7795c56687a75f858464231326dc9946e73e3dbde8e2a8567d30bc84da2",
+        "passed": 768,
+        "failed": 0,
+        "byKind": {
+          "bytes": {
+            "cases": 256,
+            "failed": 0
+          },
+          "string": {
+            "cases": 256,
+            "failed": 0
+          },
+          "nested": {
+            "cases": 256,
+            "failed": 0
+          }
+        },
+        "errors": {},
+        "fillSensitivePairs": 0
+      },
+      "js": {
+        "sha256": "ef38b7795c56687a75f858464231326dc9946e73e3dbde8e2a8567d30bc84da2",
+        "passed": 768,
+        "failed": 0,
+        "byKind": {
+          "bytes": {
+            "cases": 256,
+            "failed": 0
+          },
+          "string": {
+            "cases": 256,
+            "failed": 0
+          },
+          "nested": {
+            "cases": 256,
+            "failed": 0
+          }
+        },
+        "errors": {},
+        "fillSensitivePairs": 0
+      },
+      "different": 0,
+      "nativeReadingJS": {
+        "changed": 0,
+        "sha256": "ef38b7795c56687a75f858464231326dc9946e73e3dbde8e2a8567d30bc84da2"
+      },
+      "traces": [
+        {
+          "id": "bytes-001-a",
+          "size": "2",
+          "writeStop": "2",
+          "destination": "0100",
+          "readStop": "2",
+          "decoded": "00",
+          "source": "00",
+          "referenceStop": "2",
+          "referenceDecoded": "00",
+          "truncation": "short",
+          "start": 0,
+          "suffix": 0,
+          "fill": "ff",
+          "expectedWire": "0100",
+          "nativeDestination": "0100",
+          "nativeDecodedJS": "00"
+        },
+        {
+          "id": "bytes-001-b",
+          "size": "2",
+          "writeStop": "2",
+          "destination": "0100",
+          "readStop": "2",
+          "decoded": "00",
+          "source": "00",
+          "referenceStop": "2",
+          "referenceDecoded": "00",
+          "truncation": "short",
+          "start": 0,
+          "suffix": 0,
+          "fill": "00",
+          "expectedWire": "0100",
+          "nativeDestination": "0100",
+          "nativeDecodedJS": "00"
+        },
+        {
+          "id": "string-001-a",
+          "size": "2",
+          "writeStop": "2",
+          "destination": "0100",
+          "readStop": "2",
+          "decoded": "00",
+          "source": "00",
+          "referenceStop": "2",
+          "referenceDecoded": "00",
+          "truncation": "short",
+          "start": 0,
+          "suffix": 0,
+          "fill": "ff",
+          "expectedWire": "0100",
+          "nativeDestination": "0100",
+          "nativeDecodedJS": "00"
+        },
+        {
+          "id": "nested-001-a",
+          "size": "12",
+          "writeStop": "12",
+          "destination": "fe7fff03000101000100015a",
+          "readStop": "12",
+          "decoded": "-129:-,+00,+:5a",
+          "source": "-129:-,+00,+:5a",
+          "referenceStop": "12",
+          "referenceDecoded": "-129:-,+00,+:5a",
+          "truncation": "short",
+          "start": 0,
+          "suffix": 0,
+          "fill": "ff",
+          "expectedWire": "fe7fff03000101000100015a",
+          "nativeDestination": "fe7fff03000101000100015a",
+          "nativeDecodedJS": "-129:-,+00,+:5a"
+        },
+        {
+          "id": "bytes-003-a",
+          "size": "4",
+          "writeStop": "5",
+          "destination": "2e034100ff2e",
+          "readStop": "5",
+          "decoded": "4100ff",
+          "source": "4100ff",
+          "referenceStop": "5",
+          "referenceDecoded": "4100ff",
+          "truncation": "short",
+          "start": 1,
+          "suffix": 1,
+          "fill": "2e",
+          "expectedWire": "034100ff",
+          "nativeDestination": "2e034100ff2e",
+          "nativeDecodedJS": "4100ff"
+        }
+      ]
+    },
+    "development-runtime-original": {
+      "runtimeSha256": "ebb7a32bfede77a5d8c6652046b916dbe1b28c55e0f4e5989e7282580f68b184",
+      "native": {
+        "sha256": "ef38b7795c56687a75f858464231326dc9946e73e3dbde8e2a8567d30bc84da2",
+        "passed": 768,
+        "failed": 0,
+        "byKind": {
+          "bytes": {
+            "cases": 256,
+            "failed": 0
+          },
+          "string": {
+            "cases": 256,
+            "failed": 0
+          },
+          "nested": {
+            "cases": 256,
+            "failed": 0
+          }
+        },
+        "errors": {},
+        "fillSensitivePairs": 0
+      },
+      "js": {
+        "sha256": "7d5f17f3daacf45344ef2f7544b3a8292e2a11e5269e666c202c0b8b2ec2b347",
+        "passed": 264,
+        "failed": 504,
+        "byKind": {
+          "bytes": {
+            "cases": 256,
+            "failed": 253
+          },
+          "string": {
+            "cases": 256,
+            "failed": 0
+          },
+          "nested": {
+            "cases": 256,
+            "failed": 251
+          }
+        },
+        "errors": {
+          "destination": 504,
+          "decoded": 504
+        },
+        "fillSensitivePairs": 253
+      },
+      "different": 504,
+      "nativeReadingJS": {
+        "changed": 504,
+        "sha256": "7932e798b07e17d77d5749485ddf1d0129a8af655f65b9aa40a0b3d33d7565f9"
+      },
+      "traces": [
+        {
+          "id": "bytes-001-a",
+          "size": "2",
+          "writeStop": "2",
+          "destination": "01ff",
+          "readStop": "2",
+          "decoded": "ff",
+          "source": "00",
+          "referenceStop": "2",
+          "referenceDecoded": "00",
+          "truncation": "short",
+          "start": 0,
+          "suffix": 0,
+          "fill": "ff",
+          "expectedWire": "0100",
+          "nativeDestination": "0100",
+          "nativeDecodedJS": "ff"
+        },
+        {
+          "id": "bytes-001-b",
+          "size": "2",
+          "writeStop": "2",
+          "destination": "0100",
+          "readStop": "2",
+          "decoded": "00",
+          "source": "00",
+          "referenceStop": "2",
+          "referenceDecoded": "00",
+          "truncation": "short",
+          "start": 0,
+          "suffix": 0,
+          "fill": "00",
+          "expectedWire": "0100",
+          "nativeDestination": "0100",
+          "nativeDecodedJS": "00"
+        },
+        {
+          "id": "string-001-a",
+          "size": "2",
+          "writeStop": "2",
+          "destination": "0100",
+          "readStop": "2",
+          "decoded": "00",
+          "source": "00",
+          "referenceStop": "2",
+          "referenceDecoded": "00",
+          "truncation": "short",
+          "start": 0,
+          "suffix": 0,
+          "fill": "ff",
+          "expectedWire": "0100",
+          "nativeDestination": "0100",
+          "nativeDecodedJS": "00"
+        },
+        {
+          "id": "nested-001-a",
+          "size": "12",
+          "writeStop": "12",
+          "destination": "fe7fff03000101ff0100015a",
+          "readStop": "12",
+          "decoded": "-129:-,+ff,+:5a",
+          "source": "-129:-,+00,+:5a",
+          "referenceStop": "12",
+          "referenceDecoded": "-129:-,+00,+:5a",
+          "truncation": "short",
+          "start": 0,
+          "suffix": 0,
+          "fill": "ff",
+          "expectedWire": "fe7fff03000101000100015a",
+          "nativeDestination": "fe7fff03000101000100015a",
+          "nativeDecodedJS": "-129:-,+ff,+:5a"
+        },
+        {
+          "id": "bytes-003-a",
+          "size": "4",
+          "writeStop": "5",
+          "destination": "2e032e2e2e2e",
+          "readStop": "5",
+          "decoded": "2e2e2e",
+          "source": "4100ff",
+          "referenceStop": "5",
+          "referenceDecoded": "4100ff",
+          "truncation": "short",
+          "start": 1,
+          "suffix": 1,
+          "fill": "2e",
+          "expectedWire": "034100ff",
+          "nativeDestination": "2e034100ff2e",
+          "nativeDecodedJS": "2e2e2e"
+        }
+      ]
+    },
+    "development-runtime-repaired": {
+      "runtimeSha256": "17d90aca4d09502a3c674d797030040f3fda6adbe3457855c5aefe8d8c904040",
+      "native": {
+        "sha256": "ef38b7795c56687a75f858464231326dc9946e73e3dbde8e2a8567d30bc84da2",
+        "passed": 768,
+        "failed": 0,
+        "byKind": {
+          "bytes": {
+            "cases": 256,
+            "failed": 0
+          },
+          "string": {
+            "cases": 256,
+            "failed": 0
+          },
+          "nested": {
+            "cases": 256,
+            "failed": 0
+          }
+        },
+        "errors": {},
+        "fillSensitivePairs": 0
+      },
+      "js": {
+        "sha256": "ef38b7795c56687a75f858464231326dc9946e73e3dbde8e2a8567d30bc84da2",
+        "passed": 768,
+        "failed": 0,
+        "byKind": {
+          "bytes": {
+            "cases": 256,
+            "failed": 0
+          },
+          "string": {
+            "cases": 256,
+            "failed": 0
+          },
+          "nested": {
+            "cases": 256,
+            "failed": 0
+          }
+        },
+        "errors": {},
+        "fillSensitivePairs": 0
+      },
+      "different": 0,
+      "nativeReadingJS": {
+        "changed": 0,
+        "sha256": "ef38b7795c56687a75f858464231326dc9946e73e3dbde8e2a8567d30bc84da2"
+      },
+      "traces": [
+        {
+          "id": "bytes-001-a",
+          "size": "2",
+          "writeStop": "2",
+          "destination": "0100",
+          "readStop": "2",
+          "decoded": "00",
+          "source": "00",
+          "referenceStop": "2",
+          "referenceDecoded": "00",
+          "truncation": "short",
+          "start": 0,
+          "suffix": 0,
+          "fill": "ff",
+          "expectedWire": "0100",
+          "nativeDestination": "0100",
+          "nativeDecodedJS": "00"
+        },
+        {
+          "id": "bytes-001-b",
+          "size": "2",
+          "writeStop": "2",
+          "destination": "0100",
+          "readStop": "2",
+          "decoded": "00",
+          "source": "00",
+          "referenceStop": "2",
+          "referenceDecoded": "00",
+          "truncation": "short",
+          "start": 0,
+          "suffix": 0,
+          "fill": "00",
+          "expectedWire": "0100",
+          "nativeDestination": "0100",
+          "nativeDecodedJS": "00"
+        },
+        {
+          "id": "string-001-a",
+          "size": "2",
+          "writeStop": "2",
+          "destination": "0100",
+          "readStop": "2",
+          "decoded": "00",
+          "source": "00",
+          "referenceStop": "2",
+          "referenceDecoded": "00",
+          "truncation": "short",
+          "start": 0,
+          "suffix": 0,
+          "fill": "ff",
+          "expectedWire": "0100",
+          "nativeDestination": "0100",
+          "nativeDecodedJS": "00"
+        },
+        {
+          "id": "nested-001-a",
+          "size": "12",
+          "writeStop": "12",
+          "destination": "fe7fff03000101000100015a",
+          "readStop": "12",
+          "decoded": "-129:-,+00,+:5a",
+          "source": "-129:-,+00,+:5a",
+          "referenceStop": "12",
+          "referenceDecoded": "-129:-,+00,+:5a",
+          "truncation": "short",
+          "start": 0,
+          "suffix": 0,
+          "fill": "ff",
+          "expectedWire": "fe7fff03000101000100015a",
+          "nativeDestination": "fe7fff03000101000100015a",
+          "nativeDecodedJS": "-129:-,+00,+:5a"
+        },
+        {
+          "id": "bytes-003-a",
+          "size": "4",
+          "writeStop": "5",
+          "destination": "2e034100ff2e",
+          "readStop": "5",
+          "decoded": "4100ff",
+          "source": "4100ff",
+          "referenceStop": "5",
+          "referenceDecoded": "4100ff",
+          "truncation": "short",
+          "start": 1,
+          "suffix": 1,
+          "fill": "2e",
+          "expectedWire": "034100ff",
+          "nativeDestination": "2e034100ff2e",
+          "nativeDecodedJS": "4100ff"
+        }
+      ]
+    }
+  }
+}

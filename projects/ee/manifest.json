@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "die_id": "G802QZ80",
+  "top": "chip_top",
+  "mode": "named",
+  "orientation": "R0",
+  "window_nm": [26000, 26000, 168800, 168800]
+}

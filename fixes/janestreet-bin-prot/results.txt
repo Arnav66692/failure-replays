@@ -1,0 +1,9 @@
+v26.13.0
+jsoo 5.9.1 js-string true | failures / 5 | v0.17.0 and base 3 | patched 0 | [127,127,127,127,127] -> [127,65,0,255,127]
+jsoo 5.9.1 js-string false | failures / 5 | v0.17.0 and base 0 | patched 0 | [127,65,0,255,127] -> [127,65,0,255,127]
+jsoo 6.4.1 js-string true | failures / 5 | v0.17.0 and base 3 | patched 0 | [127,127,127,127,127] -> [127,65,0,255,127]
+jsoo 6.4.1 js-string false | failures / 5 | v0.17.0 and base 0 | patched 0 | [127,65,0,255,127] -> [127,65,0,255,127]
+jsoo 6.5.0 js-string true | failures / 5 | v0.17.0 and base 3 | patched 0 | [127,127,127,127,127] -> [127,65,0,255,127]
+jsoo 6.5.0 js-string false | failures / 5 | v0.17.0 and base 0 | patched 0 | [127,65,0,255,127] -> [127,65,0,255,127]
+jsoo ad17201 js-string true | failures / 5 | v0.17.0 and base 3 | patched 0 | [127,127,127,127,127] -> [127,65,0,255,127]
+jsoo ad17201 js-string false | failures / 5 | v0.17.0 and base 0 | patched 0 | [127,65,0,255,127] -> [127,65,0,255,127]

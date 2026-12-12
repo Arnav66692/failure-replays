@@ -1,0 +1,1 @@
+{"code": "verified", "decoded_id": "G802QZ80", "ecc": "H", "expected_id": "G802QZ80", "extra_nm2": 0, "foreign_metal": false, "gds_sha256": "c823154bcea882ea1e444c23f36fb05110bfa1f1c27bbca17d3bd8050450c3db", "manifest_sha256": "a6c94c18eec8f865686fe343ad62f43173e2631156b80039720ca05981a12df8", "missing_nm2": 0, "mode": "named", "ok": true, "orientation": "R0", "top": "chip_top"}

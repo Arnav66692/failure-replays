@@ -1,0 +1,170 @@
+{
+  "examples": {
+    "clean": {
+      "code": "verified",
+      "count": 0,
+      "counts": {
+        "EXTRA": 0,
+        "MISSING": 0
+      },
+      "created": true,
+      "diagnostic": null,
+      "error": null,
+      "gds_sha256": "c823154bcea882ea1e444c23f36fb05110bfa1f1c27bbca17d3bd8050450c3db",
+      "manifest_sha256": "a6c94c18eec8f865686fe343ad62f43173e2631156b80039720ca05981a12df8",
+      "receipt_sha256": "dd6ac7a0a5d0759c294b22c7d278d1ef5b56761f8944fc77df8c649117f4976d",
+      "report_sha256": "5ce9eecfe88eb47398d667d009752e3467caf35e097e9bb105ea69b74332eed4",
+      "top": "chip_top",
+      "verdict": {
+        "code": "verified",
+        "decoded_id": "G802QZ80",
+        "ecc": "H",
+        "expected_id": "G802QZ80",
+        "extra_nm2": 0,
+        "foreign_metal": false,
+        "gds_sha256": "c823154bcea882ea1e444c23f36fb05110bfa1f1c27bbca17d3bd8050450c3db",
+        "manifest_sha256": "a6c94c18eec8f865686fe343ad62f43173e2631156b80039720ca05981a12df8",
+        "missing_nm2": 0,
+        "mode": "named",
+        "ok": true,
+        "orientation": "R0",
+        "top": "chip_top"
+      },
+      "verifier_ok": true
+    },
+    "missing": {
+      "code": "geometry",
+      "count": 1,
+      "counts": {
+        "EXTRA": 0,
+        "MISSING": 1
+      },
+      "created": true,
+      "diagnostic": null,
+      "error": null,
+      "gds_sha256": "478edb5dc1d60e0b365b284508431c24b6442614c176f63e929c541586786450",
+      "manifest_sha256": "a6c94c18eec8f865686fe343ad62f43173e2631156b80039720ca05981a12df8",
+      "receipt_sha256": "39746aaccaac9272d5a7df18d44de395c48af20ca97e44fcfe06d1cbf5500ec6",
+      "report_sha256": "f7e8ce7a2a9e01cd0e01eefa77cc28220311ed950104239aae091cb74b8024d4",
+      "top": "chip_top",
+      "verdict": {
+        "code": "geometry",
+        "decoded_id": "G802QZ80",
+        "detail": "Metal5 differs from the ideal QR",
+        "ecc": "H",
+        "expected_id": "G802QZ80",
+        "extra_nm2": 0,
+        "foreign_metal": false,
+        "gds_sha256": "478edb5dc1d60e0b365b284508431c24b6442614c176f63e929c541586786450",
+        "manifest_sha256": "a6c94c18eec8f865686fe343ad62f43173e2631156b80039720ca05981a12df8",
+        "missing_bbox_nm": [
+          155200,
+          26000,
+          162000,
+          32800
+        ],
+        "missing_nm2": 42540800,
+        "mode": "named",
+        "ok": false,
+        "orientation": "R0",
+        "top": "chip_top"
+      },
+      "verifier_ok": false
+    },
+    "placeholder": {
+      "code": "legacy",
+      "count": 63,
+      "counts": {
+        "EXTRA": 37,
+        "MISSING": 26
+      },
+      "created": true,
+      "diagnostic": {
+        "decoded_id": "00000000",
+        "ecc": "H",
+        "expected_id": "G802QZ80",
+        "extra_bbox_nm": [
+          26000,
+          26000,
+          168800,
+          168800
+        ],
+        "extra_nm2": 2127040000,
+        "missing_bbox_nm": [
+          26000,
+          26000,
+          168800,
+          168800
+        ],
+        "missing_nm2": 2127040000,
+        "reason": "Diagnostic only. The intact legacy mask encodes a different ID."
+      },
+      "error": null,
+      "gds_sha256": "e65c0d93602e08efe1cd736a031e542eae378b9235d76e2637c8d3e031376997",
+      "manifest_sha256": "a6c94c18eec8f865686fe343ad62f43173e2631156b80039720ca05981a12df8",
+      "receipt_sha256": "9dcebb2b2b4b4a3c57b7cf130fe51af1b40e75c7929c662850276a833ec021c3",
+      "report_sha256": "931e4a5d8d7e78bee080f3ead22099df3e8fd3b8b6159ed460c95e35ea1699ab",
+      "top": "chip_top",
+      "verdict": {
+        "code": "legacy",
+        "detail": "Legacy QR cell present",
+        "expected_id": "G802QZ80",
+        "gds_sha256": "e65c0d93602e08efe1cd736a031e542eae378b9235d76e2637c8d3e031376997",
+        "manifest_sha256": "a6c94c18eec8f865686fe343ad62f43173e2631156b80039720ca05981a12df8",
+        "mode": "named",
+        "ok": false,
+        "orientation": "R0",
+        "top": "chip_top"
+      },
+      "verifier_ok": false
+    },
+    "reflected": {
+      "code": "geometry",
+      "count": 1,
+      "counts": {
+        "EXTRA": 0,
+        "MISSING": 1
+      },
+      "created": true,
+      "diagnostic": null,
+      "error": null,
+      "gds_sha256": "baba4f17c24c5639831640a28acb49ee67030a5edef71f3114a2ce922892130d",
+      "manifest_sha256": "30673ee922a6f1c296108ebb5ba7cbb561db763201eb987de10b9e15e266669e",
+      "receipt_sha256": "e46055586a2b8a9a2f54d9506c215f4a655bbbf8eff39dc1deb323d9358161cd",
+      "report_sha256": "e415d9bc3abd004943effd4b2bc690b271a3fc3fad15a37887c2d68dc2f6c85d",
+      "top": "chip_top",
+      "verdict": {
+        "code": "geometry",
+        "decoded_id": "G802QZ80",
+        "detail": "Metal5 differs from the ideal QR",
+        "ecc": "H",
+        "expected_id": "G802QZ80",
+        "extra_nm2": 0,
+        "foreign_metal": false,
+        "gds_sha256": "baba4f17c24c5639831640a28acb49ee67030a5edef71f3114a2ce922892130d",
+        "manifest_sha256": "30673ee922a6f1c296108ebb5ba7cbb561db763201eb987de10b9e15e266669e",
+        "missing_bbox_nm": [
+          26000,
+          155200,
+          32800,
+          162000
+        ],
+        "missing_nm2": 42540800,
+        "mode": "named",
+        "ok": false,
+        "orientation": "M45",
+        "top": "chip_top"
+      },
+      "verifier_ok": false
+    }
+  },
+  "grid": {
+    "decoded_as_assigned": 390,
+    "exact_octagons": {
+      "EXTRA": 221,
+      "MISSING": 220
+    }
+  },
+  "scope": "Synthetic saved GDS. Historical QZ80 comparison uses recorded summary values only.",
+  "stale_receipt": "receipt_mismatch"
+}

@@ -1,0 +1,253 @@
+diff --git a/tests/test_preprocessing.py b/tests/test_preprocessing.py
+index 3c95abc..e009880 100644
+--- a/tests/test_preprocessing.py
++++ b/tests/test_preprocessing.py
+@@ -900,3 +900,125 @@ def test_fill_gaps_pandas_bound_inside_last_period(dates, freq, start, end):
+     df = pd.DataFrame({"unique_id": "a", "ds": pd.to_datetime(dates)})
+     res = fill_gaps(df, freq=freq, start=start, end=end)
+     assert res["ds"].iloc[-1] == pd.Timestamp(dates[-1])
++
++
++@pytest.mark.parametrize(
++    "zone, day, freq, periods",
++    [
++        ("America/Santiago", "2024-09-01", "1d", 12),
++        ("Africa/Cairo", "2024-04-22", "1d", 8),
++        ("America/Santiago", "2024-08-25", "1w", 6),
++        ("America/Havana", "2024-10-30", "1d", 8),
++    ],
++)
++def test_fill_gaps_polars_calendar_dst(zone, day, freq, periods):
++    step = "D" if freq == "1d" else "7D"
++    dates = pd.date_range(day, periods=periods, freq=step).tz_localize(
++        zone, ambiguous=True, nonexistent="shift_forward"
++    )
++    expected = pl.from_pandas(
++        pd.DataFrame({"unique_id": "a", "ds": dates, "y": np.arange(periods)})
++    )
++    result = fill_gaps(expected.filter(pl.col("y") != 1), freq=freq)
++    assert result["ds"].equals(expected["ds"])
++    assert result["y"].to_list() == [0, None, *range(2, periods)]
++
++
++@pytest.mark.parametrize("bound", ["start", "end"])
++def test_fill_gaps_polars_calendar_skipped_bound(bound):
++    dates = pd.date_range("2024-09-05", periods=8, freq="D").tz_localize(
++        "America/Santiago", nonexistent="shift_forward"
++    )
++    df = pl.from_pandas(pd.DataFrame({"unique_id": "a", "ds": dates, "y": range(8)}))
++    result = fill_gaps(df, freq="1d", **{bound: "2024-09-08"})
++    assert result.equals(df[3:] if bound == "start" else df[:4])
++
++
++@pytest.mark.parametrize("start", ["per_serie", "2024-11-03T05:00:00Z"])
++def test_fill_gaps_polars_calendar_preserves_second_fold_start(start):
++    dates = pd.date_range("2024-11-03", periods=4, freq="D").tz_localize(
++        "America/Havana", ambiguous=False
++    )
++    df = pl.from_pandas(pd.DataFrame({"unique_id": "a", "ds": dates, "y": range(4)}))
++    assert fill_gaps(df, freq="1d", start=start).equals(df)
++
++
++def test_fill_gaps_polars_hourly_dst_elapsed_time():
++    dates = pd.date_range(
++        "2024-09-07 22:00", periods=5, freq="h", tz="America/Santiago"
++    )
++    df = pl.from_pandas(pd.DataFrame({"unique_id": "a", "ds": dates, "y": range(5)}))
++    assert fill_gaps(df, freq="1h").equals(df)
++
++
++def test_fill_gaps_polars_calendar_empty_range():
++    dates = pd.date_range("2024-09-06", periods=5, freq="D").tz_localize(
++        "America/Santiago", nonexistent="shift_forward"
++    )
++    df = pl.from_pandas(pd.DataFrame({"unique_id": "a", "ds": dates, "y": range(5)}))
++    late = df.tail(1).with_columns(pl.lit("b").alias("unique_id"))
++    result = fill_gaps(pl.concat([df, late]), freq="1d", end="2024-09-08")
++    assert result.filter(pl.col("ds").is_not_null()).equals(df[:3])
++
++
++@pytest.mark.parametrize("periods", [3, 5])
++def test_fill_gaps_polars_calendar_folds_per_id(periods):
++    dates = pd.date_range("2024-11-01", periods=periods, freq="D")
++    frames = []
++    for uid, dst in [("a", True), ("b", False)]:
++        times = dates.tz_localize("America/Havana", ambiguous=dst)
++        frames.append(pd.DataFrame({"unique_id": uid, "ds": times, "y": range(periods)}))
++    df = pl.from_pandas(pd.concat(frames, ignore_index=True))
++    assert fill_gaps(df, freq="1d").equals(df)
++
++
++def test_fill_gaps_polars_calendar_both_folds():
++    dates = pd.to_datetime(["2024-11-03 04:00", "2024-11-03 05:00"], utc=True)
++    df = pl.from_pandas(
++        pd.DataFrame(
++            {"unique_id": "a", "ds": dates.tz_convert("America/Havana"), "y": [1, 2]}
++        )
++    )
++    with pytest.raises(ValueError, match="both occurrences"):
++        fill_gaps(df, freq="1d")
++    assert fill_gaps(df, freq="1h").equals(df)
++
++
++def test_fill_gaps_polars_calendar_fold_bounds():
++    dates = pd.date_range("2024-11-01", periods=5, freq="D").tz_localize(
++        "America/Havana", ambiguous=False
++    )
++    df = pl.from_pandas(pd.DataFrame({"unique_id": "a", "ds": dates, "y": range(5)}))
++    early = "2024-11-03T04:00:00Z"
++    late = "2024-11-03T05:00:00Z"
++    assert fill_gaps(df, freq="1d", end=late).equals(df[:3])
++    assert fill_gaps(df, freq="1d", start=late, end=early).is_empty()
++    with pytest.raises(ValueError, match="both occurrences"):
++        fill_gaps(df, freq="1d", end=early)
++    with pytest.raises(ValueError, match="both occurrences"):
++        fill_gaps(df, freq="1d", start=early)
++    # With no observation, the offset still specifies the intended instant.
++    result = fill_gaps(df[:2], freq="1d", end=late)
++    assert result["ds"].equals(df[:3]["ds"])
++    assert result["y"].to_list() == [0, 1, None]
++
++
++def test_fill_gaps_polars_calendar_explicit_start_at_skipped_midnight():
++    dates = pd.date_range("2024-09-08", periods=4, freq="D").tz_localize(
++        "America/Santiago", nonexistent="shift_forward"
++    )
++    df = pl.from_pandas(pd.DataFrame({"unique_id": "a", "ds": dates, "y": range(4)}))
++    assert fill_gaps(df, freq="1d", start="2024-09-08").equals(df)
++
++
++@pytest.mark.parametrize("hour", [0, 12])
++def test_fill_gaps_polars_calendar_skipped_date(hour):
++    wall = pd.date_range("2011-12-28", periods=6, freq="D") + pd.Timedelta(hours=hour)
++    dates = wall.tz_localize("Pacific/Apia", nonexistent="NaT").dropna()
++    df = pl.from_pandas(
++        pd.DataFrame({"unique_id": "a", "ds": dates, "y": range(len(dates))})
++    )
++    result = fill_gaps(df, freq="1d")
++    assert result.equals(df)
++    assert result["ds"].is_sorted()
++    assert result["ds"].n_unique() == len(dates) == 5
+diff --git a/utilsforecast/preprocessing.py b/utilsforecast/preprocessing.py
+index b1ebdb4..097d16e 100644
+--- a/utilsforecast/preprocessing.py
++++ b/utilsforecast/preprocessing.py
+@@ -3,6 +3,7 @@
+ __all__ = ["id_time_grid", "fill_gaps"]
+ 
+ 
++import re
+ import warnings
+ from datetime import date, datetime, timedelta, timezone
+ from functools import partial
+@@ -135,6 +136,7 @@ def _determine_bound_pl(
+     bound: Union[str, int, date, datetime],
+     times_by_id: pl_DataFrame,
+     agg: str,
++    wall_time: bool = False,
+ ) -> pl_Series:
+     target_dtype = times_by_id[agg].dtype
+     if bound == "per_serie":
+@@ -156,6 +158,10 @@ def _determine_bound_pl(
+                 )
+             if target_tz is not None and bound_tz is None:
+                 # naive bounds are wall times in the column's timezone
++                if wall_time:
++                    # Defer localization until after generating calendar steps.
++                    val_s = val_s.cast(pl.Datetime(target_dtype.time_unit))
++                    return repeat(val_s, times_by_id.shape[0])
+                 if val_s.dtype == pl.Date:
+                     val_s = val_s.cast(pl.Datetime(target_dtype.time_unit))
+                 val_s = val_s.dt.replace_time_zone(target_tz)
+@@ -164,6 +170,49 @@ def _determine_bound_pl(
+     return out
+ 
+ 
++def _localize_calendar_pl(df, grid, id_col, time_col, bounds):
++    dtype = df.schema[time_col]
++    tz = dtype.time_zone
++    wall = pd.DatetimeIndex(grid[time_col].to_numpy())
++    times = wall.tz_localize(tz, ambiguous="NaT", nonexistent="shift_forward")
++    utc = times.tz_convert(None).to_numpy(copy=True)
++    repeated = times.isna() & wall.notna()
++    if repeated.any():
++        # A single wall time can map to two instants. Consult the original
++        # observations per series and any explicit offset-aware bounds.
++        observed = pd.MultiIndex.from_arrays(
++            [df[id_col].to_numpy(), df[time_col].to_numpy()]
++        )
++        ids = grid[id_col].to_numpy()[repeated]
++
++        def candidate(dst):
++            instant = wall[repeated].tz_localize(tz, ambiguous=dst)
++            values = instant.tz_convert(None).to_numpy()
++            matches = pd.MultiIndex.from_arrays([ids, values]).isin(observed)
++            for bound in bounds:
++                matches |= values == bound
++            return values, matches
++
++        first, use_first = candidate(True)
++        second, use_second = candidate(False)
++        if (use_first & use_second).any():
++            raise ValueError(
++                "A calendar grid cannot represent both occurrences of a repeated "
++                "wall time for the same series. Check the observations and bounds."
++            )
++        utc[repeated] = np.where(use_second, second, first)
++    # A whole local date may be absent (Apia, 2011-12-30). Never move
++    # that sample into a different day, which can also reverse the grid.
++    keep = times.isna() | (times.tz_localize(None).normalize() == wall.normalize())
++    if not keep.all():
++        grid = grid.filter(pl_Series(keep))
++        utc = utc[keep]
++    within_id = ~grid[id_col].is_first_distinct().to_numpy()[1:]
++    if ((utc[1:] <= utc[:-1]) & within_id).any():
++        raise ValueError("Calendar times must increase strictly within each series.")
++    return grid.with_columns(pl_Series(time_col, utc, dtype=dtype))
++
++
+ def id_time_grid(
+     df: DFType,
+     freq: Union[str, int],
+@@ -206,8 +255,27 @@ def id_time_grid(
+             )
+             .sort(id_col)
+         )
+-        starts = _determine_bound_pl(start, times_by_id, "min")
+-        ends = _determine_bound_pl(end, times_by_id, "max")
++        tz = getattr(df.schema[time_col], "time_zone", None)
++        calendar = (
++            tz not in (None, "UTC")
++            and isinstance(freq, str)
++            and re.fullmatch(r"(?:[0-9]+(?:d|w|mo|q|y))+", freq) is not None
++        )
++        starts = _determine_bound_pl(start, times_by_id, "min", wall_time=calendar)
++        ends = _determine_bound_pl(end, times_by_id, "max", wall_time=calendar)
++        if calendar:
++            # Step in wall time so that a skipped midnight affects only one day.
++            bounds = [
++                values.to_numpy()[0]
++                for bound, values in ((start, starts), (end, ends))
++                if bound not in ("per_serie", "global")
++                and values.dtype.time_zone
++                and len(values)
++            ]
++            if len(bounds) == 2 and bounds[0] > bounds[1]:
++                return df.select(id_col, time_col).head(0)
++            starts = starts.dt.replace_time_zone(None)
++            ends = ends.dt.replace_time_zone(None)
+         grid = pl_DataFrame({id_col: times_by_id[id_col]})
+         if _is_int_dtype(starts):
+             grid = grid.with_columns(
+@@ -231,7 +299,10 @@ def id_time_grid(
+                     eager=True,
+                 ).alias(time_col)
+             )
+-        return grid.explode(time_col)
++        grid = grid.explode(time_col)
++        if calendar:
++            return _localize_calendar_pl(df, grid, id_col, time_col, bounds)
++        return grid
+     grid_tz = None
+     if isinstance(freq, str):
+         validate_freq(df[time_col], freq=freq)

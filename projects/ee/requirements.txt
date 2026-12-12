@@ -1,0 +1,4 @@
+klayout==0.30.14
+numpy==2.5.5
+qrcode==8.2
+zxing-cpp==3.2.2

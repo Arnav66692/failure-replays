@@ -1,0 +1,22 @@
+{
+  "headless_view": {
+    "application": "KLayout 0.30.9",
+    "editable": false,
+    "gds_sha256": "478edb5dc1d60e0b365b284508431c24b6442614c176f63e929c541586786450",
+    "marker": "MISSING | geometry | Metal5 differs from the ideal QR | expected G802QZ80 | decoded \"G802QZ80\"",
+    "report_sha256": "f7e8ce7a2a9e01cd0e01eefa77cc28220311ed950104239aae091cb74b8024d4",
+    "top": "chip_top",
+    "visible_center_um": [
+      158.6,
+      29.4
+    ]
+  },
+  "wrong_layout": {
+    "exit": 1,
+    "reason": "Report belongs to different GDS bytes"
+  },
+  "wrong_polygon": {
+    "exit": 1,
+    "reason": "Unexpected top-cell polygon"
+  }
+}

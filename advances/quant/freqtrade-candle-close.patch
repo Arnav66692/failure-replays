@@ -1,0 +1,258 @@
+diff --git a/freqtrade/strategy/informative_decorator.py b/freqtrade/strategy/informative_decorator.py
+index aacdec3..df7402a 100644
+--- a/freqtrade/strategy/informative_decorator.py
++++ b/freqtrade/strategy/informative_decorator.py
+@@ -330,6 +330,8 @@ def _create_and_merge_informative_pair(
+         dataframe = _merge_prepared_informative_pair(
+             dataframe,
+             _PreparedInformative(inf_dataframe, _INFORMATIVE_DATE_MERGE),
++            timeframe=strategy.timeframe,
++            timeframe_inf=timeframe1,
+             ffill=inf_data.ffill,
+         )
+     else:
+diff --git a/freqtrade/strategy/strategy_helper.py b/freqtrade/strategy/strategy_helper.py
+index 6312e09..9dce19e 100644
+--- a/freqtrade/strategy/strategy_helper.py
++++ b/freqtrade/strategy/strategy_helper.py
+@@ -2,7 +2,7 @@ from dataclasses import dataclass
+ 
+ import pandas as pd
+ 
+-from freqtrade.exchange import timeframe_to_minutes
++from freqtrade.exchange import timeframe_to_seconds
+ 
+ 
+ @dataclass(frozen=True, slots=True, eq=False)
+@@ -13,6 +13,15 @@ class _PreparedInformative:
+     date_merge: str
+ 
+ 
++def _candle_duration(timeframe: str) -> pd.Timedelta | pd.DateOffset:
++    # Months and years have variable lengths, including on the base side.
++    if timeframe.endswith("M"):
++        return pd.DateOffset(months=int(timeframe[:-1]))
++    if timeframe.endswith("y"):
++        return pd.DateOffset(years=int(timeframe[:-1]))
++    return pd.Timedelta(seconds=timeframe_to_seconds(timeframe))
++
++
+ def _prepare_informative_pair(
+     informative: pd.DataFrame,
+     timeframe: str,
+@@ -26,33 +35,14 @@ def _prepare_informative_pair(
+     """Prepare an informative dataframe without merging it into a base dataframe."""
+     informative = informative.copy()
+ 
+-    minutes_inf = timeframe_to_minutes(timeframe_inf)
+-    minutes = timeframe_to_minutes(timeframe)
+-    if minutes == minutes_inf:
+-        # No need to forwardshift if the timeframes are identical
+-        informative[date_merge_column] = informative[date_column]
+-    elif minutes < minutes_inf:
+-        # Subtract "small" timeframe so merging is not delayed by 1 small candle
+-        # Detailed explanation in https://github.com/freqtrade/freqtrade/issues/4073
+-        if not informative.empty:
+-            if timeframe_inf == "1M":
+-                informative[date_merge_column] = (
+-                    informative[date_column] + pd.offsets.MonthBegin(1)
+-                ) - pd.to_timedelta(minutes, "m")
+-            else:
+-                informative[date_merge_column] = (
+-                    informative[date_column]
+-                    + pd.to_timedelta(minutes_inf, "m")
+-                    - pd.to_timedelta(minutes, "m")
+-                )
+-        else:
+-            informative[date_merge_column] = informative[date_column]
+-    else:
++    if timeframe_to_seconds(timeframe) > timeframe_to_seconds(timeframe_inf):
+         raise ValueError(
+             "Tried to merge a faster timeframe to a slower timeframe."
+             "This would create new rows, and can throw off your regular indicators."
+         )
+ 
++    informative[date_merge_column] = informative[date_column] + _candle_duration(timeframe_inf)
++
+     # Rename columns to be unique
+     date_merge = date_merge_column
+     if suffix and append_timeframe:
+@@ -71,47 +61,32 @@ def _merge_prepared_informative_pair(
+     dataframe: pd.DataFrame,
+     prepared: _PreparedInformative,
+     *,
++    timeframe: str,
++    timeframe_inf: str,
+     ffill: bool = True,
+ ) -> pd.DataFrame:
+     """Merge a read-only prepared informative dataframe into a base dataframe."""
+     informative = prepared.dataframe
+     date_merge = prepared.date_merge
+ 
+-    # Combine the 2 dataframes
+-    # all indicators on the informative sample MUST be calculated before this point
++    # Compare actual close times. An equality join followed by forward fill
++    # loses informative closes between base bars (e.g. 3m/5m or a gap).
+     if ffill:
+-        # https://pandas.pydata.org/docs/user_guide/merging.html#timeseries-friendly-merging
+-        # merge_ordered - ffill method is 2.5x faster than separate ffill()
+-        dataframe = pd.merge_ordered(
+-            dataframe,
+-            informative,
+-            fill_method="ffill",
+-            left_on="date",
+-            right_on=date_merge,
+-            how="left",
+-        )
+-
+-        if len(dataframe) > 1 and len(informative) > 0 and pd.isnull(dataframe.at[0, date_merge]):
+-            # If the start dates of the dataframes are not aligned, the first rows will be NaN
+-            # We can fill these with the last available informative candle before the start date
+-            # while still avoiding lookahead bias - as only past data is used.
+-            first_valid_idx = dataframe[date_merge].first_valid_index()
+-            if first_valid_idx:
+-                first_valid_date_merge = dataframe.at[first_valid_idx, date_merge]
+-                matching_informative_raws = informative[
+-                    informative[date_merge] < first_valid_date_merge
+-                ]
+-                if not matching_informative_raws.empty:
+-                    dataframe.loc[: first_valid_idx - 1] = dataframe.loc[
+-                        : first_valid_idx - 1
+-                    ].fillna(matching_informative_raws.iloc[-1])
++        dataframe = dataframe.sort_values("date", kind="stable", ignore_index=True)
+     else:
+-        dataframe = pd.merge(
+-            dataframe, informative, left_on="date", right_on=date_merge, how="left"
+-        )
+-    dataframe = dataframe.drop(date_merge, axis=1)
++        dataframe = dataframe.reset_index(drop=True)
++    closes = dataframe["date"] + _candle_duration(timeframe)
++    available = informative.set_index(date_merge)
+ 
+-    return dataframe
++    if ffill and not dataframe.empty and not informative.empty:
++        # Seed only from the preceding informative period. Disjoint history
++        # must stay empty regardless of whether a future exact match exists.
++        previous = closes.iloc[0] - _candle_duration(timeframe_inf)
++        available = available.loc[available.index > previous].sort_index()
++
++    # Fill by row, preserving missing indicator values in the selected candle.
++    aligned = available.reindex(closes, method="ffill" if ffill and len(available) else None)
++    return dataframe.merge(aligned.reset_index(drop=True), left_index=True, right_index=True)
+ 
+ 
+ def merge_informative_pair(
+@@ -131,9 +106,11 @@ def merge_informative_pair(
+     1h candle that starts at 15:00 will result in all candles to know the close at 16:00
+     which they should not know.
+ 
+-    Moves the date of the informative pair by 1 time interval forward.
+-    This way, the 14:00 1h candle is merged to 15:00 15m candle, since the 14:00 1h candle is the
+-    last candle that's closed at 15:00, 15:15, 15:30 or 15:45.
++    For each base candle, use the latest informative candle that has closed
++    by the base close. With forward filling, a 3m candle opening at 00:03
++    can use the 5m candle opening at 00:00, which closed at 00:05.
++    Only the immediately preceding informative period can seed the start
++    of the base series. Without forward filling, close times must match exactly.
+ 
+     Assuming inf_tf = '1d' - then the resulting columns will be:
+     date_1d, open_1d, high_1d, low_1d, close_1d, rsi_1d
+@@ -158,7 +135,9 @@ def merge_informative_pair(
+         date_column=date_column,
+         suffix=suffix,
+     )
+-    return _merge_prepared_informative_pair(dataframe, prepared, ffill=ffill)
++    return _merge_prepared_informative_pair(
++        dataframe, prepared, timeframe=timeframe, timeframe_inf=timeframe_inf, ffill=ffill
++    )
+ 
+ 
+ def stoploss_from_open(
+diff --git a/tests/strategy/test_strategy_helpers.py b/tests/strategy/test_strategy_helpers.py
+index 0743934..58e2b34 100644
+--- a/tests/strategy/test_strategy_helpers.py
++++ b/tests/strategy/test_strategy_helpers.py
+@@ -71,6 +71,83 @@ def test_merge_informative_pair():
+     assert result.iloc[8]["date_1h"] is pd.NaT
+ 
+ 
++def test_merge_informative_pair_non_divisible_timeframes():
++    # The first exact match is at 00:12. Earlier rows must not see the
++    # 00:05 candle (closing at 00:10) simply because it precedes that match.
++    base = generate_test_data("3m", 10)
++    info = generate_test_data("5m", 7, "2020-07-04 23:55")
++    result = merge_informative_pair(base, info, "3m", "5m")
++
++    assert result["date"].equals(base["date"])
++    assert result["date_5m"].tolist() == info["date"].iloc[[0, 1, 1, 2, 3, 3, 4, 4, 5, 6]].tolist()
++    assert (result["date_5m"] + pd.Timedelta("5min") <= base["date"] + pd.Timedelta("3min")).all()
++
++    # Withholding every candle not yet closed cannot change the first result.
++    prefix = merge_informative_pair(base.iloc[:1], info.iloc[:1], "3m", "5m")
++    assert prefix.at[0, "date_5m"] == result.at[0, "date_5m"]
++
++    exact = merge_informative_pair(base, info, "3m", "5m", ffill=False)
++    assert exact["date_5m"].dropna().tolist() == info["date"].iloc[[3, 6]].tolist()
++
++
++def test_merge_informative_pair_missing_boundary():
++    # Missing 00:04 and 00:14 bars must not skip either five-minute close.
++    base = generate_test_data("1m", 20).drop(index=[4, 14])
++    info = generate_test_data("5m", 4)
++    result = merge_informative_pair(base, info, "1m", "5m")
++    assert result["date"].tolist() == base["date"].tolist()
++    assert result["date_5m"].iloc[:4].isna().all()
++    assert result.at[4, "date_5m"] == info.at[0, "date"]
++    assert result.at[13, "date_5m"] == info.at[2, "date"]
++
++
++def test_merge_informative_pair_between_closes():
++    # No shared boundary anywhere. A future row must not unlock older data.
++    base = generate_test_data("3m", 2)
++    info = generate_test_data("5m", 2)
++    result = merge_informative_pair(base, info, "3m", "5m")
++    assert pd.isna(result.at[0, "date_5m"])
++    assert result.at[1, "date_5m"] == info.at[0, "date"]
++
++
++@pytest.mark.parametrize("start", ["2024-02-01", "2024-03-01"])
++def test_merge_informative_pair_equal_months_no_overlap(start):
++    data = generate_test_data("1M", 2, start)
++    result = merge_informative_pair(data.iloc[1:], data.iloc[:1], "1M", "1M")
++    assert result["date_1M"].isna().all()
++
++
++@pytest.mark.parametrize(
++    "tf,tf_inf,start,inf_start,expected,exact",
++    [
++        ("1w", "3M", "2024-09-23", "2024-04-01", [0, 1], []),
++        ("1d", "1y", "2024-12-30", "2023-01-01", [0, 1], [1]),
++        ("30d", "1M", "2024-01-01", "2023-12-01", [0, 2], [2]),
++        ("1M", "3M", "2024-09-01", "2024-04-01", [1, 1], [1]),
++    ],
++    ids=["quarter", "leap-year", "fixed-vs-calendar", "calendar-base"],
++)
++def test_merge_informative_pair_calendar_closes(tf, tf_inf, start, inf_start, expected, exact):
++    # The July quarter closes on October 1, not after a fixed 90 days.
++    base = generate_test_data(tf, 2, start)
++    info = generate_test_data(tf_inf, 3, inf_start)
++    column = f"date_{tf_inf}"
++    result = merge_informative_pair(base, info, tf, tf_inf)
++    assert result[column].tolist() == info["date"].iloc[expected].tolist()
++
++    matches = merge_informative_pair(base, info, tf, tf_inf, ffill=False)
++    assert matches[column].dropna().tolist() == info["date"].iloc[exact].tolist()
++
++
++def test_merge_informative_pair_disjoint_seed_with_later_match():
++    base = generate_test_data("1m", 10)
++    info = generate_test_data("5m", 4, "2020-07-04 23:50").iloc[[0, 3]]
++    # A much older candle must stay excluded even if a future match is appended.
++    result = merge_informative_pair(base, info, "1m", "5m")
++    assert result["date_5m"].iloc[:9].isna().all()
++    assert result.at[9, "date_5m"] == info.at[3, "date"]
++
++
+ def test_merge_informative_pair_weekly():
+     # Covers roughly 2 months - until 2023-01-10
+     data = generate_test_data("1h", 1040, "2022-11-28")

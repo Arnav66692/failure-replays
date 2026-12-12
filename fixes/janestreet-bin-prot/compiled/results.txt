@@ -1,0 +1,62 @@
+5.3.0
+6.5.0
+3.25.0
+v26.13.0
+stop=5 decoded="A\000\255"
+stop=5 decoded="..."
+release-original
+native
+stop=5 bytes=[2e 03 41 00 ff 2e] roundtrip=true
+offset copy=[2e 2e 41 00 ff 2e]
+string control=true
+js-default
+stop=5 bytes=[2e 03 2e 2e 2e 2e] roundtrip=false
+offset copy=[2e 2e 2e 2e 2e 2e]
+string control=true
+exit 1
+js-no-js-string
+stop=5 bytes=[2e 03 41 00 ff 2e] roundtrip=true
+offset copy=[2e 2e 41 00 ff 2e]
+string control=true
+master-before
+native
+stop=5 bytes=[2e 03 41 00 ff 2e] roundtrip=true
+offset copy=[2e 2e 41 00 ff 2e]
+string control=true
+js-default
+stop=5 bytes=[2e 03 2e 2e 2e 2e] roundtrip=false
+offset copy=[2e 2e 2e 2e 2e 2e]
+string control=true
+exit 1
+js-no-js-string
+stop=5 bytes=[2e 03 41 00 ff 2e] roundtrip=true
+offset copy=[2e 2e 41 00 ff 2e]
+string control=true
+master-after
+native
+stop=5 bytes=[2e 03 41 00 ff 2e] roundtrip=true
+offset copy=[2e 2e 41 00 ff 2e]
+string control=true
+js-default
+stop=5 bytes=[2e 03 41 00 ff 2e] roundtrip=true
+offset copy=[2e 2e 41 00 ff 2e]
+string control=true
+exit 0
+js-no-js-string
+stop=5 bytes=[2e 03 41 00 ff 2e] roundtrip=true
+offset copy=[2e 2e 41 00 ff 2e]
+string control=true
+backport/runtime
+native
+stop=5 bytes=[2e 03 41 00 ff 2e] roundtrip=true
+offset copy=[2e 2e 41 00 ff 2e]
+string control=true
+js-default
+stop=5 bytes=[2e 03 41 00 ff 2e] roundtrip=true
+offset copy=[2e 2e 41 00 ff 2e]
+string control=true
+exit 0
+js-no-js-string
+stop=5 bytes=[2e 03 41 00 ff 2e] roundtrip=true
+offset copy=[2e 2e 41 00 ff 2e]
+string control=true

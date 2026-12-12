@@ -1,0 +1,45 @@
+{
+  "sandwich": {"response_id":"c1","calls":[
+    {"id":"a","kind":"function","name":"lookup","payload":"{ \"q\": \"α\" }"},
+    {"id":"b","kind":"custom","name":"format","payload":"μ\r\n  indented\n"},
+    {"id":"c","kind":"function","name":"lookup","payload":"{\"q\":\"\\u03b1\"}"}
+  ]},
+  "custom": {"response_id":"c2","calls":[
+    {"id":"d","kind":"custom","name":"format","payload":""}
+  ]},
+  "bookends": {"response_id":"c3","calls":[
+    {"id":"e","kind":"custom","name":"format","payload":"one "},
+    {"id":"f","kind":"function","name":"lookup","payload":"{}"},
+    {"id":"g","kind":"custom","name":"format","payload":" two"}
+  ]},
+  "repeat": {"response_id":"c4","calls":[
+    {"id":"h","kind":"function","name":"lookup","payload":"{}"},
+    {"id":"i","kind":"function","name":"lookup","payload":"{}"}
+  ]},
+  "dual-id": {"response_id":"r1","calls":[
+    {"id":"j","item_id":"fc1","kind":"function_call","name":"lookup","payload":"{ \"q\": 1 }"},
+    {"id":"k","item_id":"ct2","kind":"custom_tool_call","name":"format","payload":"\tλ\n"},
+    {"id":"l","item_id":"fc3","kind":"function_call","name":"lookup","payload":"{\"q\":2}"}
+  ]},
+  "custom-first": {"response_id":"r2","calls":[
+    {"id":"p","item_id":"ct4","kind":"custom_tool_call","name":"format","payload":"A\u030a"},
+    {"id":"q","item_id":"fc5","kind":"function_call","name":"lookup","payload":"{}"}
+  ]},
+  "server-client": {"response_id":"m1","calls":[
+    {"id":"srv","kind":"server_tool_use","name":"web_search","payload":{"query":"sample"}},
+    {"id":"u","kind":"tool_use","name":"lookup","payload":{"scale":1e-9,"items":[true,1,null,{"q":"μ"}]}}
+  ]},
+  "toolsets": {"response_id":"m2","calls":[
+    {"id":"v","kind":"tool_use","toolset_name":"east","name":"lookup","payload":{"q":1}},
+    {"id":"w","kind":"tool_use","toolset_name":"west","name":"lookup","payload":{"q":1}}
+  ]},
+  "integer": {"response_id":"m-num","calls":[
+    {"id":"n","kind":"tool_use","name":"measure","payload":{"amount":9007199254740993}}
+  ]},
+  "exact": {"response_id":"m-num","calls":[
+    {"id":"n","kind":"tool_use","name":"measure","payload":{"amount":9007199254740992.0}}
+  ]},
+  "rounded": {"response_id":"m-num","calls":[
+    {"id":"n","kind":"tool_use","name":"measure","payload":{"amount":9007199254740993.0}}
+  ]}
+}

@@ -1,0 +1,6 @@
+Public observations, one environment at a time
+#460  Queued 12, repeated errors 10, cancelled 2. Missing QR reported. Independent proof unavailable.
+#292  Queued 1, repeated errors 1, cancelled 0. Repeated checker failure. Investigate infrastructure.
+Avoided minutes unknown for both reports.
+Synthetic only  90 s + 30 s yields 2 estimated container minutes.
+The timeout followed by recovery adds nothing. No savings have been measured.

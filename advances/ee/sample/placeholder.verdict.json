@@ -1,0 +1,1 @@
+{"code": "legacy", "detail": "Legacy QR cell present", "expected_id": "G802QZ80", "gds_sha256": "e65c0d93602e08efe1cd736a031e542eae378b9235d76e2637c8d3e031376997", "manifest_sha256": "a6c94c18eec8f865686fe343ad62f43173e2631156b80039720ca05981a12df8", "mode": "named", "ok": false, "orientation": "R0", "top": "chip_top"}

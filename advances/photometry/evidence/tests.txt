@@ -1,0 +1,24 @@
+test_ambiguous_name_or_id (__main__.Products.test_ambiguous_name_or_id) ... ok
+test_both_orders_after_implicit (__main__.Products.test_both_orders_after_implicit) ... ok
+test_changed_projected_metadata (__main__.Products.test_changed_projected_metadata) ... ok
+test_changed_source_metadata (__main__.Products.test_changed_source_metadata) ... ok
+test_custom_unit_outside_contract_is_excluded (__main__.Products.test_custom_unit_outside_contract_is_excluded) ... ok
+test_dtd (__main__.Products.test_dtd) ... ok
+test_mask_reference_and_precision (__main__.Products.test_mask_reference_and_precision) ... ok
+test_missing_and_bad_cache (__main__.Products.test_missing_and_bad_cache) ... ok
+test_precision_is_a_hint_not_a_rounding_instruction (__main__.Products.test_precision_is_a_hint_not_a_rounding_instruction) ... ok
+test_rejects_conflicting_fields (__main__.Products.test_rejects_conflicting_fields) ... ok
+test_rejects_vector_ids_flags_and_rates (__main__.Products.test_rejects_vector_ids_flags_and_rates) ... ok
+test_target_and_sector_required_at_both_boundaries (__main__.Products.test_target_and_sector_required_at_both_boundaries) ... ok
+test_tess_time_offsets_and_conflicts (__main__.Products.test_tess_time_offsets_and_conflicts) ... ok
+test_unrelated_unit_does_not_affect_selected_fields (__main__.Products.test_unrelated_unit_does_not_affect_selected_fields) ... ok
+test_width_mismatch (__main__.Products.test_width_mismatch) ... ok
+test_writer_rejects_changed_units (__main__.Products.test_writer_rejects_changed_units) ... ok
+test_wrong_product (__main__.Products.test_wrong_product) ... ok
+test_wrong_release_or_query (__main__.Products.test_wrong_release_or_query) ... ok
+test_wrong_tess_units_or_clock (__main__.Products.test_wrong_tess_units_or_clock) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.129s
+
+OK

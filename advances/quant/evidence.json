@@ -1,0 +1,255 @@
+{
+  "after": {
+    "aligned_one_minute": {
+      "audit_sha256": "b5b599842b23744efafa631d84362cf1c90bd75f6b7b4113b03f70cb8abccf1a",
+      "decisions": 90,
+      "first_future_read": null,
+      "future_reads": 0,
+      "max_early_ns": 0,
+      "missing_selections": 0,
+      "stale_selections": 0,
+      "values_changed": 0,
+      "wrong_selections": 0
+    },
+    "complete_windows_utc": [
+      "2019-10-11T04:45:00+00:00",
+      "2019-10-11T05:15:00+00:00",
+      "2019-10-11T05:45:00+00:00",
+      "2019-10-11T08:00:00+00:00",
+      "2019-10-12T13:00:00+00:00",
+      "2019-10-13T07:45:00+00:00"
+    ],
+    "exact_only": {
+      "checked": 30,
+      "nonempty": 6
+    },
+    "first_window": {
+      "candles": [
+        {
+          "close_ns": 1570769100000000000,
+          "open_ns": 1570768800000000000,
+          "receipt_ns": null,
+          "source_id": "2019-10-11T04:40:00+00:00",
+          "value": "0.00140645"
+        },
+        {
+          "close_ns": 1570769400000000000,
+          "open_ns": 1570769100000000000,
+          "receipt_ns": null,
+          "source_id": "2019-10-11T04:45:00+00:00",
+          "value": "0.00140164"
+        },
+        {
+          "close_ns": 1570769700000000000,
+          "open_ns": 1570769400000000000,
+          "receipt_ns": null,
+          "source_id": "2019-10-11T04:50:00+00:00",
+          "value": "0.0014027"
+        },
+        {
+          "close_ns": 1570770000000000000,
+          "open_ns": 1570769700000000000,
+          "receipt_ns": null,
+          "source_id": "2019-10-11T04:55:00+00:00",
+          "value": "0.00140366"
+        }
+      ],
+      "changed_close_open_utc": "2019-10-11T04:50:00+00:00",
+      "changed_output_positions": [
+        4
+      ],
+      "choices": [
+        {
+          "cutoff_ns": 1570769280000000000,
+          "query_id": "2019-10-11T04:45:00+00:00",
+          "selected_id": "2019-10-11T04:40:00+00:00"
+        },
+        {
+          "cutoff_ns": 1570769460000000000,
+          "query_id": "2019-10-11T04:48:00+00:00",
+          "selected_id": "2019-10-11T04:45:00+00:00"
+        },
+        {
+          "cutoff_ns": 1570769640000000000,
+          "query_id": "2019-10-11T04:51:00+00:00",
+          "selected_id": "2019-10-11T04:45:00+00:00"
+        },
+        {
+          "cutoff_ns": 1570769820000000000,
+          "query_id": "2019-10-11T04:54:00+00:00",
+          "selected_id": "2019-10-11T04:50:00+00:00"
+        },
+        {
+          "cutoff_ns": 1570770000000000000,
+          "query_id": "2019-10-11T04:57:00+00:00",
+          "selected_id": "2019-10-11T04:55:00+00:00"
+        }
+      ],
+      "early_seconds": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "prefix_disagreements": []
+    },
+    "raw_one_minute": {
+      "audit_sha256": "44494ac99b6652a43a89234b30dcb00acf7d07ba3e4c57556526e5e27e529404",
+      "decisions": 2469,
+      "direction_changes": 0,
+      "first_future_read": null,
+      "future_reads": 0,
+      "max_early_ns": 0,
+      "missing_selections": 0,
+      "stale_selections": 0,
+      "values_changed": 0,
+      "wrong_selections": 0
+    },
+    "three_minute": {
+      "audit_sha256": "1267e48a188e562e348909bd09ff5dbcd534f07ef94e82734ac1f1c0a71e94b8",
+      "decisions": 30,
+      "direction_changes": 0,
+      "first_future_read": null,
+      "future_reads": 0,
+      "max_early_ns": 0,
+      "missing_selections": 0,
+      "stale_selections": 0,
+      "values_changed": 0,
+      "wrong_selections": 0
+    }
+  },
+  "before": {
+    "aligned_one_minute": {
+      "audit_sha256": "b5b599842b23744efafa631d84362cf1c90bd75f6b7b4113b03f70cb8abccf1a",
+      "decisions": 90,
+      "first_future_read": null,
+      "future_reads": 0,
+      "max_early_ns": 0,
+      "missing_selections": 0,
+      "stale_selections": 0,
+      "values_changed": 0,
+      "wrong_selections": 0
+    },
+    "complete_windows_utc": [
+      "2019-10-11T04:45:00+00:00",
+      "2019-10-11T05:15:00+00:00",
+      "2019-10-11T05:45:00+00:00",
+      "2019-10-11T08:00:00+00:00",
+      "2019-10-12T13:00:00+00:00",
+      "2019-10-13T07:45:00+00:00"
+    ],
+    "exact_only": {
+      "checked": 30,
+      "nonempty": 6
+    },
+    "first_window": {
+      "candles": [
+        {
+          "close_ns": 1570769100000000000,
+          "open_ns": 1570768800000000000,
+          "receipt_ns": null,
+          "source_id": "2019-10-11T04:40:00+00:00",
+          "value": "0.00140645"
+        },
+        {
+          "close_ns": 1570769400000000000,
+          "open_ns": 1570769100000000000,
+          "receipt_ns": null,
+          "source_id": "2019-10-11T04:45:00+00:00",
+          "value": "0.00140164"
+        },
+        {
+          "close_ns": 1570769700000000000,
+          "open_ns": 1570769400000000000,
+          "receipt_ns": null,
+          "source_id": "2019-10-11T04:50:00+00:00",
+          "value": "0.0014027"
+        },
+        {
+          "close_ns": 1570770000000000000,
+          "open_ns": 1570769700000000000,
+          "receipt_ns": null,
+          "source_id": "2019-10-11T04:55:00+00:00",
+          "value": "0.00140366"
+        }
+      ],
+      "changed_close_open_utc": "2019-10-11T04:50:00+00:00",
+      "changed_output_positions": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "choices": [
+        {
+          "cutoff_ns": 1570769280000000000,
+          "query_id": "2019-10-11T04:45:00+00:00",
+          "selected_id": "2019-10-11T04:50:00+00:00"
+        },
+        {
+          "cutoff_ns": 1570769460000000000,
+          "query_id": "2019-10-11T04:48:00+00:00",
+          "selected_id": "2019-10-11T04:50:00+00:00"
+        },
+        {
+          "cutoff_ns": 1570769640000000000,
+          "query_id": "2019-10-11T04:51:00+00:00",
+          "selected_id": "2019-10-11T04:50:00+00:00"
+        },
+        {
+          "cutoff_ns": 1570769820000000000,
+          "query_id": "2019-10-11T04:54:00+00:00",
+          "selected_id": "2019-10-11T04:50:00+00:00"
+        },
+        {
+          "cutoff_ns": 1570770000000000000,
+          "query_id": "2019-10-11T04:57:00+00:00",
+          "selected_id": "2019-10-11T04:55:00+00:00"
+        }
+      ],
+      "early_seconds": [
+        420,
+        240,
+        60,
+        0,
+        0
+      ],
+      "prefix_disagreements": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "raw_one_minute": {
+      "audit_sha256": "070523d39720d11c3a25ae2313a1ca9e5b58d2927d6450316f23faed0e38b680",
+      "decisions": 2469,
+      "direction_changes": 271,
+      "first_future_read": null,
+      "future_reads": 0,
+      "max_early_ns": 0,
+      "missing_selections": 0,
+      "stale_selections": 587,
+      "values_changed": 574,
+      "wrong_selections": 587
+    },
+    "three_minute": {
+      "audit_sha256": "b8b28380767e73717820fe783c6cbc392dd22f3bfc17922d9101782e0b237c12",
+      "decisions": 30,
+      "direction_changes": 14,
+      "first_future_read": {
+        "early_ns": 420000000000,
+        "query_position": 1
+      },
+      "future_reads": 18,
+      "max_early_ns": 420000000000,
+      "missing_selections": 0,
+      "stale_selections": 0,
+      "values_changed": 18,
+      "wrong_selections": 18
+    }
+  },
+  "patch_sha256": "dc751113f00a90177e89f6ab5c20574f3547f1870a0a5c2e042c5bc542b16376",
+  "revision": "d4da5d012d9b8110438ea995671c877f1c848b6e"
+}

@@ -1,0 +1,133 @@
+#!/usr/bin/env bash
+# Run one project in isolation. The same entry point runs in GitHub Actions.
+set -euo pipefail
+root=$(cd "$(dirname "$0")" && pwd -P)
+cases=(wire quant ai ee calendar transforms nested photometry retries transcripts)
+if [[ $# != 1 ]]; then
+    echo "Usage: ./check {all|${cases[*]}}" >&2
+    exit 2
+fi
+if [[ $1 == all ]]; then
+    for project in "${cases[@]}"; do
+        "$root/check" "$project"
+    done
+    exit 0
+fi
+valid=false
+for project in "${cases[@]}"; do
+    if [[ $project == "$1" ]]; then valid=true; fi
+done
+if [[ $valid != true ]]; then
+    echo "Unknown project: $1" >&2
+    exit 2
+fi
+cd "$root/advances/$1"
+echo "Checking $1"
+export PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1
+unset PYTHONPATH PYTHONOPTIMIZE PYTHONHOME
+work=$(mktemp -d)
+trap 'rm -rf -- "$work"' EXIT
+
+install_env() {
+    local env=$1
+    shift
+    uv venv -q --python 3.12 "$env"
+    py="$env/bin/python"
+    if [[ $# -gt 0 ]]; then
+        uv pip install -q --python "$py" "$@"
+    fi
+}
+
+checkout() {
+    local path="$work/$1" project=$2 revision=$3
+    git init -q "$path"
+    git -C "$path" fetch -q --depth=1 "https://github.com/$project.git" "$revision"
+    git -C "$path" checkout -q --detach "$revision"
+}
+
+case "$1" in
+    wire)
+        node --test wire.test.mjs
+        node run.mjs --audit
+        # Read the actual pinned JS runtime sources as well as the compiled receipt.
+        git init -q "$work/bin_prot"
+        git -C "$work/bin_prot" fetch -q --depth=1 https://github.com/janestreet/bin_prot.git \
+            13a8eb43ed2ed6b3bb48ecd12a9f85996a3fc6fa 2cd58a8cd74b5fa1f28d63cbc4deaf6665b82525
+        git init -q "$work/jsoo"
+        git -C "$work/jsoo" fetch -q --depth=1 https://github.com/ocsigen/js_of_ocaml.git \
+            a02342914f3221a298730d61537cc0d939ccb6e0 02ac3ba6a21f6f58b0a4c69b799ac6f43023d674 \
+            44b38d62dd8c215005ab6d4f6b860f2c6a5ab385 ad17201d3ee52404b616871a7842aea6218155bd
+        node "$root/fixes/janestreet-bin-prot/replay.mjs" "$work/bin_prot" "$work/jsoo"
+        ;;
+    quant)
+        checkout freqtrade freqtrade/freqtrade d4da5d012d9b8110438ea995671c877f1c848b6e
+        install_env "$work/quant" -r "$work/freqtrade/requirements-hyperopt.txt" -r requirements-review.txt
+        "$py" -S demo.py
+        "$py" verify.py "$work/freqtrade"
+        ;;
+    ai)
+        if [[ $(uname -s) == Linux && $(uname -m) == x86_64 ]]; then
+            install_env "$work/ai" --index-url https://download.pytorch.org/whl/cpu torch==2.15.0
+        else
+            install_env "$work/ai" torch==2.15.0
+        fi
+        export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+        "$py" -m unittest -v test_distributed_scores test_replay
+        "$py" demo.py --full
+        ;;
+    ee)
+        install_env "$work/ee" -r "$root/projects/ee/requirements.txt"
+        (cd "$root/projects/ee" && "$py" -m unittest discover -s tests -v)
+        "$py" -m unittest -v test_markers
+        "$py" proof.py "$work/rebuilt"
+        ;;
+    calendar)
+        bash verify.sh
+        ;;
+    transforms)
+        checkout upstream Nixtla/mlforecast 33d080b847fa2937a4f81693461f679fc6087f0e
+        install_env "$work/transforms" -r requirements.txt -e "$work/upstream"
+        "$py" -m unittest -v test_replay
+        "$py" demo.py
+        "$py" verify_mlforecast.py
+        ;;
+    nested)
+        for version in 1.5.6 2.0.1; do
+            install_env "$work/$version" --only-binary :all: "duckdb==$version"
+            "$py" -m unittest -v test_nested
+            "$py" oracle.py
+        done
+        ;;
+    photometry)
+        install_env "$work/photometry" -r requirements.txt
+        "$py" -W error test_products.py
+        "$py" replay.py --cache "$work/snapshots" --fetch
+        ;;
+    retries)
+        install_env "$work/retries" -r requirements-stage.txt
+        "$py" -W error test_retry_audit.py
+        "$py" demo.py
+        checkout precheck wafer-space/gf180mcu-precheck 9b4e7dab6af073d02b81ecc368069540d2f67db9
+        checkout examples wafer-space/gf180mcu-example-layouts 8996810e82a95fca8c7604912df89a91f7b9c7c4
+        checkout platform wafer-space/platform.wafer.space 13fde14e5dcd2ac29fa5b93e3d726d1c0c7c8fc9
+        stage=("$py" stage_replay.py "$work/precheck" "$work/examples" "$work/platform")
+        for revision in upstream prior; do
+            if [[ $revision == prior ]]; then
+                stage+=(--prior-patch "$root/fixes/wafer-space/02-stop-retrying-design-errors.patch")
+            fi
+            "${stage[@]}" > "$work/layouts.csv"
+            "${stage[@]}" --mixed-only > "$work/mixed.csv"
+            cmp "$work/layouts.csv" "evidence/$revision.csv"
+            cmp "$work/mixed.csv" "evidence/mixed_$revision.csv"
+            echo "$revision matched 40 layout checks and 6 mixed-error controls"
+        done
+        ;;
+    transcripts)
+        export REPLAY_VENV_ROOT="$work"
+        for pair in old new; do
+            install_env "$work/.venv-$pair" -r "requirements-$pair.txt"
+        done
+        "$py" matrix.py --check
+        ;;
+esac
+echo "PASS $1"

@@ -1,0 +1,96 @@
+{
+  "1.31.0": {
+    "tzdata": "2026.6",
+    "phases": {
+      "stock": {
+        "outcomes": {
+          "ComputeError": 30,
+          "match": 6,
+          "time_or_key": 11
+        },
+        "inputs": 513,
+        "expected_rows": 598,
+        "inputs_blocked_by_error": 354,
+        "missing_in_returned_frames": 69
+      },
+      "previous": {
+        "outcomes": {
+          "match": 21,
+          "time_or_key": 26
+        },
+        "inputs": 513,
+        "expected_rows": 598,
+        "inputs_blocked_by_error": 0,
+        "missing_in_returned_frames": 99
+      },
+      "repaired": {
+        "outcomes": {
+          "match": 47
+        },
+        "inputs": 513,
+        "expected_rows": 598,
+        "inputs_blocked_by_error": 0,
+        "missing_in_returned_frames": 0
+      }
+    },
+    "previous_losses": {
+      "full": 30,
+      "start_in_gap": 45,
+      "naive_ns": 12,
+      "offset_ns": 12
+    },
+    "controls": {
+      "changed_value": "payload",
+      "dropped_real_null": "time_or_key",
+      "wrong_fold": "time_or_key",
+      "duplicate_across_skipped_date": "time_or_key"
+    }
+  },
+  "2.2.0": {
+    "tzdata": "2026.6",
+    "phases": {
+      "stock": {
+        "outcomes": {
+          "ComputeError": 9,
+          "match": 6,
+          "time_or_key": 32
+        },
+        "inputs": 513,
+        "expected_rows": 598,
+        "inputs_blocked_by_error": 102,
+        "missing_in_returned_frames": 108
+      },
+      "previous": {
+        "outcomes": {
+          "match": 21,
+          "time_or_key": 26
+        },
+        "inputs": 513,
+        "expected_rows": 598,
+        "inputs_blocked_by_error": 0,
+        "missing_in_returned_frames": 99
+      },
+      "repaired": {
+        "outcomes": {
+          "match": 47
+        },
+        "inputs": 513,
+        "expected_rows": 598,
+        "inputs_blocked_by_error": 0,
+        "missing_in_returned_frames": 0
+      }
+    },
+    "previous_losses": {
+      "full": 30,
+      "start_in_gap": 45,
+      "naive_ns": 12,
+      "offset_ns": 12
+    },
+    "controls": {
+      "changed_value": "payload",
+      "dropped_real_null": "time_or_key",
+      "wrong_fold": "time_or_key",
+      "duplicate_across_skipped_date": "time_or_key"
+    }
+  }
+}

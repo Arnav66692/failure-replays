@@ -1,0 +1,6 @@
+click==8.5.1
+gdstk==1.0.3
+klayout==0.30.14
+numpy==2.5.5
+qrcode==8.2
+pillow==13.0.0

@@ -1,0 +1,11 @@
+# Variable-length model comparison experiment
+
+Frozen before the first experiment on December 11, 2026. This is a fresh synthetic workload inspired by the [earlier scoring failure](../../fixes/janestreet-gtc/README.md). A training engineer needs the same valid-token score whether evaluation runs in one process or across workers.
+
+- Train 24 independently initialized two-layer networks, seeds 0 through 23. Each sees the same 24 CPU batches of 12 sequences, each with capacity 48 and eight outputs. The input is a pair of successive eight-channel observations. Predict a nonlinear mix of both with 32 hidden units, tanh and AdamW at 0.003. Use one CPU thread, default PyTorch initialization and optimizer settings otherwise.
+- Use independent CPU generators seeded 2026121101 for training and 2026121102 for twelve held-out batches. Lengths are uniform integers from 1 through 48. Generate numeric data even beyond each sequence end. No seed selection, early stopping or hyperparameter sweep.
+- Baseline includes every slot, even padding. Rank by arithmetic mean of the per-channel cosine similarities across the full held-out set. Break ties by ascending seed for the displayed order. Count discordant model pairs with ties separately. Report both winners even if unchanged. A baseline ranking reversal is not required to pass.
+- Reference collects valid prefixes by slicing each example according to its length, concatenates the prefixes, and uses independent double-precision PyTorch operations. Report both cosine and per-channel mean squared error. A mixed batch may contain empty sequences. Invalid lengths, no valid tokens, nonfinite valid values and undefined channel cosines must fail explicitly.
+- Require CPU streaming, merge of three worker partitions, and padding replaced by nonfinite values to match every reference channel with maximum absolute error at most 1e-10. Require zero CPU ranking disagreements or new ties, and all unit tests to pass.
+- If MPS or CUDA is available, replay the same predictions on each accessible device using float32 reductions and require maximum absolute error at most 2e-5 with zero ranking disagreements or new ties. Model optimization stays on CPU. Document hardware gaps.
+- Retain all 24 rows and all comparisons. No claims about real financial forecasts, deployment, or the rate of errors in unrelated pipelines.

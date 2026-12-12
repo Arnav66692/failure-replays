@@ -1,0 +1,28 @@
+test_cancelled_runtime_is_not_credit (__main__.Accounting.test_cancelled_runtime_is_not_credit) ... ok
+test_changed_or_recovered_sibling_voids_estimate (__main__.Accounting.test_changed_or_recovered_sibling_voids_estimate) ... ok
+test_cli_normalized_roundtrip (__main__.Accounting.test_cli_normalized_roundtrip) ... ok
+test_cli_rejects_duplicate_keys_without_partial_output (__main__.Accounting.test_cli_rejects_duplicate_keys_without_partial_output) ... ok
+test_cycle_even_with_nonretry_parent (__main__.Accounting.test_cycle_even_with_nonretry_parent) ... ok
+test_external_ancestor_allowed_for_nonretry (__main__.Accounting.test_external_ancestor_allowed_for_nonretry) ... ok
+test_invalid_types (__main__.Accounting.test_invalid_types) ... ok
+test_measured_and_estimated_are_separate (__main__.Accounting.test_measured_and_estimated_are_separate) ... ok
+test_missing_parent_duplicate_ids_nested_or_over_limit (__main__.Accounting.test_missing_parent_duplicate_ids_nested_or_over_limit) ... ok
+test_no_extrapolation (__main__.Accounting.test_no_extrapolation) ... ok
+test_parent_links_alone_are_not_retries (__main__.Accounting.test_parent_links_alone_are_not_retries) ... ok
+test_conflicting_or_bad_evidence (__main__.Decision.test_conflicting_or_bad_evidence) ... ok
+test_disabled_or_unknown_cob (__main__.Decision.test_disabled_or_unknown_cob) ... ok
+test_every_proof_key_is_required (__main__.Decision.test_every_proof_key_is_required) ... ok
+test_finished_cancelled_and_live (__main__.Decision.test_finished_cancelled_and_live) ... ok
+test_no_future_observations_needed (__main__.Decision.test_no_future_observations_needed) ... ok
+test_possible_transient (__main__.Decision.test_possible_transient) ... ok
+test_matrix_drift_rejected (__main__.Public.test_matrix_drift_rejected) ... ok
+test_order_independence (__main__.Public.test_order_independence) ... ok
+test_production_history (__main__.Public.test_production_history) ... ok
+test_repeated_tool_failure_is_not_a_layout (__main__.Public.test_repeated_tool_failure_is_not_a_layout) ... ok
+test_source_drift_with_old_keywords_is_rejected (__main__.Public.test_source_drift_with_old_keywords_is_rejected) ... ok
+test_unrelated_patch_rejected (__main__.Public.test_unrelated_patch_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.033s
+
+OK

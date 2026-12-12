@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.gds binary
+*.png binary
+# Pinned patches include single-space context lines from git diff.
+*.patch -text whitespace=-blank-at-eol
+third-party/** -text

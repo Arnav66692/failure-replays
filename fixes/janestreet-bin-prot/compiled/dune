@@ -1,0 +1,4 @@
+(executable
+ (name repro)
+ (modes exe js)
+ (libraries bin_prot))

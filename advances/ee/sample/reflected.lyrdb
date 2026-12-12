@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<report-database>
+ <description>{"code":"geometry","decoded_id":"G802QZ80","detail":"Metal5 differs from the ideal QR","diagnostic":null,"ecc":"H","expected_id":"G802QZ80","extra_nm2":0,"foreign_metal":false,"gds_sha256":"baba4f17c24c5639831640a28acb49ee67030a5edef71f3114a2ce922892130d","manifest_sha256":"30673ee922a6f1c296108ebb5ba7cbb561db763201eb987de10b9e15e266669e","missing_bbox_nm":[26000,155200,32800,162000],"missing_nm2":42540800,"mode":"named","ok":false,"orientation":"M45","reason":"Metal5 differs from the ideal QR","receipt_sha256":"e46055586a2b8a9a2f54d9506c215f4a655bbbf8eff39dc1deb323d9358161cd","top":"chip_top"}</description>
+ <original-file/>
+ <generator>GF180 Die ID Verifier</generator>
+ <top-cell>chip_top</top-cell>
+ <tags>
+ </tags>
+ <categories>
+  <category>
+   <name>MISSING</name>
+   <description>Assigned Metal5 (81/0) absent from the saved die</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>EXTRA</name>
+   <description>Saved Metal5 (81/0) absent from the assigned mask</description>
+   <categories>
+   </categories>
+  </category>
+ </categories>
+ <cells>
+  <cell>
+   <name>chip_top</name>
+   <variant/>
+   <layout-name/>
+   <references>
+   </references>
+  </cell>
+ </cells>
+ <items>
+  <item>
+   <tags/>
+   <category>MISSING</category>
+   <cell>chip_top</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (27.36,155.2;26,156.56;26,160.64;27.36,162;31.44,162;32.8,160.64;32.8,156.56;31.44,155.2)</value>
+    <value>text: 'MISSING | geometry | Metal5 differs from the ideal QR | expected G802QZ80 | decoded "G802QZ80"'</value>
+   </values>
+  </item>
+ </items>
+</report-database>

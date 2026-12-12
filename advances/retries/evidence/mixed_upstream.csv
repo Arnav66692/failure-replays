@@ -1,0 +1,7 @@
+synthetic_case,parser,audit_assessment
+clean,system,design_candidate
+deck-crash,system,layout_report_only
+timestamped-error,system,layout_report_only
+terminated,system,layout_report_only
+worker-timeout,system,layout_report_only
+explicit-os-error,system,layout_report_only

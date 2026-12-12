@@ -1,0 +1,3 @@
+# Earlier scoring failure
+
+The original investigation compared the valid-token loss in [Jane Street’s public GTC example](https://github.com/janestreet/gtc2026/blob/47fef24a73b7b3ae75f3489be8387949670212ae/common.py#L38-L45) with the all-slot metric in an [example training loop](https://github.com/janestreet/gtc2026/blob/47fef24a73b7b3ae75f3489be8387949670212ae/train_02_vectorized.py). That discrepancy motivated a new, independently implemented scorer and synthetic model comparison. The earlier example code and patches are outside this package. The frozen plan retains its original relative link, which points to this context note in the portable copy.

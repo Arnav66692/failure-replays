@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<report-database>
+ <description>{"code":"verified","decoded_id":"G802QZ80","diagnostic":null,"ecc":"H","expected_id":"G802QZ80","extra_nm2":0,"foreign_metal":false,"gds_sha256":"c823154bcea882ea1e444c23f36fb05110bfa1f1c27bbca17d3bd8050450c3db","manifest_sha256":"a6c94c18eec8f865686fe343ad62f43173e2631156b80039720ca05981a12df8","missing_nm2":0,"mode":"named","ok":true,"orientation":"R0","reason":"Verified","receipt_sha256":"dd6ac7a0a5d0759c294b22c7d278d1ef5b56761f8944fc77df8c649117f4976d","top":"chip_top"}</description>
+ <original-file/>
+ <generator>GF180 Die ID Verifier</generator>
+ <top-cell>chip_top</top-cell>
+ <tags>
+ </tags>
+ <categories>
+  <category>
+   <name>MISSING</name>
+   <description>Assigned Metal5 (81/0) absent from the saved die</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>EXTRA</name>
+   <description>Saved Metal5 (81/0) absent from the assigned mask</description>
+   <categories>
+   </categories>
+  </category>
+ </categories>
+ <cells>
+  <cell>
+   <name>chip_top</name>
+   <variant/>
+   <layout-name/>
+   <references>
+   </references>
+  </cell>
+ </cells>
+ <items>
+ </items>
+</report-database>
