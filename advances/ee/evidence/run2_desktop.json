@@ -1,0 +1,47 @@
+{
+  "application": "KLayout 0.30.9",
+  "count": 644,
+  "editable": false,
+  "oas_sha256": "bbc4661f6ac53f15c09c3f8afd88bb8c3a39dd94de9ab76bbae613af2a841fe1",
+  "report_sha256": "7e763a2d341484886a5e888e17c36a9e2e752f42511789f14dad870f8c63924a",
+  "selected": "WSLG_chip_top_10_2",
+  "top": "reticle",
+  "window_centers_um": {
+    "GD04_chip_top_10_7": [
+      20117.4,
+      18294.4
+    ],
+    "GD04_chip_top_8_7": [
+      16125.4,
+      18294.4
+    ],
+    "HZ80_chip_top_12_2": [
+      24109.4,
+      5339.4
+    ],
+    "QZ80_chip_top_14_6": [
+      28101.4,
+      15703.4
+    ],
+    "T26A_tt_gf_wrapper_0_4": [
+      157.4,
+      10521.4
+    ],
+    "T26B_tt_gf_wrapper_2_4": [
+      4149.4,
+      10521.4
+    ],
+    "TQVA_chip_top_13_8": [
+      26105.4,
+      20885.4
+    ],
+    "TQVC_chip_top_0_8": [
+      157.4,
+      20885.4
+    ],
+    "WSLG_chip_top_10_2": [
+      20117.4,
+      5339.4
+    ]
+  }
+}

@@ -1,5 +1,9 @@
 # Find missing Metal5 in KLayout
 
+I checked 43 public placements on the [Run 2 reticle](RUN2.md). Eight still read `00000000`. One still had its Run 1 ID. The other 34 split into 33 matches and one unresolved case, FC01. The [coordinate audit](evidence/run2_audit.json) located 320 missing and 324 extra Metal5 components across the nine mismatches. Run `./check ee` from the repository root to reproduce both experiments.
+
+## A one-module example
+
 I removed one octagonal module from a saved GF180 layout. The QR reader still returned `G802QZ80`, the assigned ID. The [verifier](../../projects/ee/README.md) rejected it. I wrote a [KLayout exporter](markers.py) that marks the missing metal in the original top cell and preserves that verdict.
 
 ![KLayout shows an orange octagon where the purple Metal5 pattern has a missing module.](evidence/missing.png)
@@ -47,4 +51,4 @@ The [optional desktop check](desktop_check.py) runs as `"$py" -B desktop_check.p
 
 **Exit 0 means the report was created.** Check `verifier_ok` for the die result. The exporter reruns the scan, rejects mismatched receipts and refuses to overwrite a file. It withholds markers when hierarchy, ownership or placement is uncertain. Exit 1 means blocked and 2 indicates incorrect arguments.
 
-I used synthetic layouts and one [historical aggregate comparison](RESEARCH.md#historical-comparison). Physical readability and manufacturing sign-off are outside this test.
+The samples are synthetic. The [historical comparison](RUN2.md) uses a pinned public layout in a temporary directory. Physical readability and manufacturing sign-off are outside these tests.

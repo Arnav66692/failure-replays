@@ -1,17 +1,16 @@
-# Plan before implementation · 2026-12-11
+# Do all the calls survive parsing?
 
-**Reviewer and decision.** An SDK maintainer needs to know whether an upgrade changes which calls an application would see. Compare a synthetic completed turn with the typed and serialized results of two pinned Python releases per vendor. Make a dropped middle call visible in the first 20 seconds.
+I check what an application sees after a completed turn passes through an SDK. A turn can keep its response ID while losing a call in the middle. I compare each version with an independent list of expected calls so a defect shared by both versions still shows up.
 
-## Three research questions
+## Inputs and controls
 
-1. Which public Python paths promise which call families? Check pinned model definitions, parser implementations, issue histories and merged changes before choosing a regression target.
-2. What can an independent reference detect that a count, ID check or a single round trip misses? Examine upstream tests and published testing methods. Compare adding an upstream parser patch, a fixture-only assertion and an offline compatibility check.
-3. Which narrow fail-closed boundary demonstrably helps without dispatching or reconstructing missing calls? Check supported identity and payload semantics, test explicit losses, and select a small improvement a maintainer can review separately.
+- I use synthetic responses and two pinned Python releases per vendor. The tests run offline and never execute a tool.
+- The fixtures cover mixed call types, interleaved content and repeated names with distinct IDs. I write the expected order and payloads separately from the code that reads the SDK objects.
+- I check the typed response and both whole-message dumps. The response ID, call IDs, call types, names and payloads must survive. Argument strings must match exactly, including whitespace. For structured inputs, object key order can change. Array order, value types and numeric precision must survive.
+- I delete, reorder and edit calls separately to test the checker. These deliberate changes stay out of the SDK results.
 
-## Protocol and acceptance bars
+## Pass criteria
 
-- Use only public sources, released distributions and hand-written synthetic turns. Use no live requests, keys, user transcripts or tool execution.
-- Pin two real versions per vendor if available and record exact dependencies. Run equivalent fixtures across versions. Hand-author expected ordered calls separately from the adapter that observes the SDK. Check actual runtime types, response and call identity, kind, name, and exact payloads. Preserve argument strings including whitespace. Compare object inputs structurally with JSON types and numeric precision intact.
-- Include mixed families where supported, repeated names with distinct IDs, interleaving, duplicate IDs, and at least one realistic deletion, reorder, ID substitution and payload mutation. Keep live SDK observations separate from injected failures. Include a conforming control and a restored turn. Do not label an intentional limitation a new SDK regression.
-- **Before** count divergent turns that an unguarded consumer would accept. **After** require zero accepted divergent or invalid turns and zero rejected supported conforming controls. Report denominators and call counts. A blocked turn is never a recovered one. An upstream fix should make the strict conformance check improve without changing the independent reference.
-- Retain the offline tests, synthetic fixtures, observations and pinned dependencies.
+The guard must block every changed or invalid turn and pass every matching control. If the SDK drops a call, the application receives none of that turn’s calls. The guard never guesses the missing payload.
+
+[Results](README.md) · [Fixtures](fixtures.py) · [Expected calls](oracle.json) · [Sources](RESEARCH.md)

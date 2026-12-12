@@ -29,4 +29,4 @@ The optional ordered mode maintains four sums plus up to three pending observati
 
 ## Next decision
 
-Should fitted values promise per-origin transfer semantics even when a mathematically constant history produces a nonzero library scale? The [measured discrepancies](results.json) make that distinction observable. Confirm the intended contract with maintainers and the volunteer before integration. A separate cross-validation policy must remain possible. No outreach or publication occurred.
+Should fitted values promise per-origin transfer semantics even when a mathematically constant history produces a nonzero library scale? The [measured discrepancies](results.json) make that distinction observable. Confirm the intended contract with maintainers and the volunteer before integration. A separate cross-validation policy must remain possible.

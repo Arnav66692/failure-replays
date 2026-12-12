@@ -1,40 +1,18 @@
-# Wire conformance plan · 2026-12-11
+# How I check a successful write
 
-An OCaml maintainer needs to know if a JavaScript build silently writes stale
-bytes while both cursors and the decoded length look correct. Prior evidence
-is the [compiled probe](../../fixes/janestreet-bin-prot/compiled/README.md)
-and [two-line fix](../../fixes/janestreet-bin-prot/bin-prot-js-bytes.patch).
-Leave that work intact. Keep this suite runnable from a copy of this directory.
+A writer and reader can make the same mistake. I compare their work with a third implementation that writes the expected bytes directly from the format. The [first probe](../../fixes/janestreet-bin-prot/compiled/README.md) and [two-line patch](../../fixes/janestreet-bin-prot/bin-prot-js-bytes.patch) give me a failure I can reproduce.
 
-## Three questions before building
+## Inputs
 
-1. What exact bytes do the published format and release implementations require at the length and signed integer transitions, including inside composites?
-2. Where do native and default JS diverge, and how can a test separate a faulty writer from a faulty reader or an error in the reference?
-3. Which gap remains after upstream tests and the existing repro, and what small, reviewable addition would cover it?
+I compile the same OCaml probe to native code and JavaScript. I test the release library with the released and development JavaScript runtimes, then repeat both builds with only the bytes helper changed.
 
-Read pinned source, official tests, public issue history and primary testing
-research. Weigh extending the stub replay, adding more round trips and
-building an independent differential harness. Preserve citations and separate
-observations from recommendations in RESEARCH.md.
+The seeded corpus pairs mutable bytes with strings and nests them in messages. It includes empty inputs, one byte, 127 and 128 bytes, 65,535 and 65,536 bytes, binary payloads, nonzero offsets and guard bytes. I vary the destination fill to distinguish a stale byte from a wrong length.
 
-## Experiment and acceptance criteria
+## Pass criteria
 
-1. Build one OCaml probe twice from clean, pinned Git objects, in private scratch
-   space. First measure the unmodified release. Also isolate the development
-   JS runtime on the same release library. Compare each against the equivalent
-   local bytes-only repair. Record the exact revisions and tool versions.
-2. Generate deterministic cases from an explicit seed. Exercise bytes, a
-   matched string control and nested messages. Cover zero, one, 127/128,
-   65535/65536, binary values, variable starting offsets and guard bytes.
-   Retain the smallest nonempty example alongside empty input. Keep counts
-   by family and separate the two experiments.
-3. Independently encode the schema from the specification. Check every output
-   byte, size, write and read positions, source preservation and round trip.
-   Decode reference input independently and require rejection of one-byte
-   truncation. Make the diagnostic distinguish bad writes and bad reads.
-4. Require zero native failures, exact agreement on controls, and a reproducible
-   original JS failure with correct positions and stale payload. Require zero
-   corrected failures and byte equality across the two compiled backends.
-   Require a deliberately perturbed result to fail the checker even if both
-   backends agree. Treat a missing case or unexpected baseline as a failed run.
-5. Save machine-readable results and a minimal trace. Repeat the experiment with another seed.
+1. The native build and string controls must match the independent encoder. I check every byte, the size, both cursor positions and the original source.
+2. The original JS writer must reproduce the stale payload with the correct final position. Reading independently encoded data separates a writer failure from a reader failure.
+3. Both patched builds must match the reference and round-trip every case. Both readers must reject a one-byte truncation.
+4. The checker must reject a deliberately altered result even if the two backends agree. A missing case or changed baseline also fails the run.
+
+[Results and second seed](README.md) · [Trace hashes](results.json) · [Sources](RESEARCH.md)

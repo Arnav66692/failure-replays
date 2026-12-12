@@ -1,0 +1,146 @@
+{
+  "as_of": "2026-12-11",
+  "shuttle": "G802",
+  "project_code": "FC01",
+  "conclusion": {
+    "id_requirement": "unresolved",
+    "release_specific_id_direction_found": false,
+    "exemption_found": false,
+    "marker_count": 0,
+    "closure_evidence": "G802 release rule covering FC01, or a release-owner disposition for FC01_TOP_12_6 tied to the listed layout.",
+    "id_verdict": null,
+    "counted_as_id_failure": false
+  },
+  "manifest": {
+    "PROJECT": "Flip Chip pad test version 1",
+    "SLOT_SIZE": "0p5x0p5",
+    "TOP": "TOP",
+    "LAYOUT": "FC01/TOP.oas",
+    "SHA256": "c86059407e89f9fcb4137a675fea252d3a97a222b6d438960018e57723909cfb",
+    "VISIBILITY": "Public"
+  },
+  "layout_hash_basis": "Published manifest entry. The individual OAS was unavailable for independent hashing.",
+  "project_record": {
+    "chip_on_board": false,
+    "checks": {},
+    "precheck": null,
+    "template": null,
+    "repository": "",
+    "submitted_at": ""
+  },
+  "reticle": {
+    "slot": "G2",
+    "cell": "FC01_TOP_12_6",
+    "bond_pads": 12,
+    "transistors": 0,
+    "qr_cell": null,
+    "observed_id": null,
+    "window_nm": [
+      24038000,
+      15632000,
+      24180800,
+      15774800
+    ],
+    "window_stats": {
+      "dark_modules": 0,
+      "distinct_fill_positions": 1300,
+      "fill_squares_2000_nm": 1350,
+      "max_coverage_percent": 34.6,
+      "metal_islands": 1300,
+      "min_coverage_percent": 8.65,
+      "modules": 441,
+      "other_shapes": 0
+    },
+    "run2_receipt_sha256": "e5b6d5aa48297915889168e60dee9a431408276344526a75d5b3465953b8b35e",
+    "audit_sha256": "ccbf768a1baa984a9ed0f2c8c6d39554d36418b7766d2748343a3623e213a1ac"
+  },
+  "cross_checks": {
+    "public_projects": 40,
+    "accepted_checks_passed": 39,
+    "projects_without_checks": [
+      "FC01"
+    ],
+    "public_check_json_files": 77,
+    "same_size_comparison": {
+      "code": "TQVE",
+      "chip_on_board": false,
+      "template": null,
+      "accepted_check": "517",
+      "observed_id": "G802TQVE",
+      "verified_geometry": true
+    }
+  },
+  "history": {
+    "pinned_ws_run2_tips": {
+      "release": "43523c716f3eda953fbc559e510ec2ee4c7168db",
+      "analysis": "be7ecd13b6ceaad6e5bb5d37be9670988a262e17",
+      "site": "a3072231fa31f0ad305f84d2e6964733b86be8e4"
+    },
+    "unique_manifest_versions": 3,
+    "fc01_row_consistent": true,
+    "unique_projects_json_versions_shared_by_site_and_analysis": 4,
+    "versions_with_finished_fc01_check": 0,
+    "unique_fc01_page_versions": 41,
+    "page_versions_stating_no_finished_precheck": 40,
+    "page_text_regex_case_insensitive": "\\bQR\\b|\\bID\\b|waiv|exempt|G802FC01",
+    "page_versions_matching_regex_after_tag_removal": 0
+  },
+  "source_files": [
+    {
+      "url": "https://github.com/wafer-space/ws-run2/blob/43523c716f3eda953fbc559e510ec2ee4c7168db/data/manifest.csv",
+      "sha256": "55ed120eae661e6eccf071c16f9683bdd2a04cf87df0a1f73559c842fc0b4569"
+    },
+    {
+      "url": "https://github.com/wafer-space/ws-run2/blob/be7ecd13b6ceaad6e5bb5d37be9670988a262e17/projects.json",
+      "sha256": "5fac178f96daef6fa65e1df6d29845aca8dd7ac952b7238d3095531ae3878406"
+    },
+    {
+      "url": "https://github.com/wafer-space/ws-run2/blob/be7ecd13b6ceaad6e5bb5d37be9670988a262e17/reticle_analysis.csv",
+      "sha256": "3a8a89270b99212e81b1b44a42a140c529766a5f1791baf97e7a15196f624f6b"
+    },
+    {
+      "url": "https://github.com/wafer-space/ws-run2/blob/a3072231fa31f0ad305f84d2e6964733b86be8e4/projects/FC01.html",
+      "sha256": "1808fb2f3160e53318ee48f13c1ea7bb6f3c0cb4ead88a7d8ecae580c9dfc422"
+    },
+    {
+      "url": "https://github.com/wafer-space/ws-run2/blob/a3072231fa31f0ad305f84d2e6964733b86be8e4/index.html",
+      "sha256": "86685edf72d69856504b30741cf782096c06d35128830bddd3b5008671ba9db3"
+    },
+    {
+      "url": "https://github.com/wafer-space/ws-run-reports/blob/73c966faae528feb580d80fbddc6585aaaee320b/runs/ws-run2.toml",
+      "sha256": "6ae668998248fe457fd12f9d1d0782aa877e12410830f91f61822fb93b51666e"
+    },
+    {
+      "url": "https://github.com/wafer-space/ws-run-reports/blob/73c966faae528feb580d80fbddc6585aaaee320b/src/ws_run_reports/projects.py",
+      "sha256": "2aa0d0fae92b005eab98bc4ce1fcff95cb037e7a58d46486f8638d6d046973c9"
+    },
+    {
+      "url": "https://github.com/wafer-space/ws-run-reports/blob/6959c8f73a4c731775a024ff656bffb627a8a493/src/ws_run_reports/templates/_design.html",
+      "sha256": "3d701620e8d3f44f61efd6ad3a760d8f0ec10c92a80d30aa480b2bef48b71a26"
+    },
+    {
+      "url": "https://github.com/wafer-space/gf180mcu-project-template/blob/33194e694f02a392dcf561d7d9fbcc70714cf3af/src/chip_top.sv",
+      "sha256": "adeb70b23b0b69789b7b6c30916f192dd34ac4ae2cb39b76cdf3a9785112bd94"
+    },
+    {
+      "url": "https://github.com/wafer-space/wafer-space.github.io/blob/725e2abadbf428114b623b3dfac0b3fe3fa21149/_posts/2026-06-24-run2-deadline-update.md",
+      "sha256": "05682003235a4f93ed934d8809c29c1b080789a9ef696bf2cc7cb4e50c5f47be"
+    },
+    {
+      "url": "https://github.com/wafer-space/ws-run2-pickmap/blob/a2815b4807356fd20702a20cc61c967f4fd3f3ee/data/projects.csv",
+      "sha256": "d364baf19b69f1a08b1ad0e007638ddb86bda3e30704a4eb7fd8e50d9a7eef79"
+    },
+    {
+      "url": "https://github.com/wafer-space/gf180mcu-precheck/blob/59207bbebaf2f5e5bb5f3e9441199a71948b1fdc/README.md",
+      "sha256": "a9a9c78b8c6b7f67b1292f75bedec61c38bf69a80acfcd11a2b23d4a3db42f8a"
+    },
+    {
+      "url": "https://github.com/wafer-space/gf180mcu-precheck/blob/59207bbebaf2f5e5bb5f3e9441199a71948b1fdc/scripts/klayout/generate_id.py",
+      "sha256": "ba96091b6bff11cb40713765689465d6f8fc4d49e982cae71572c90abaaf8ff0"
+    },
+    {
+      "url": "https://github.com/wafer-space/ws-run2-pickmap/blob/a2815b4807356fd20702a20cc61c967f4fd3f3ee/data/schema.csv",
+      "sha256": "1d645ada0f6ad6b89f6bd265d3d011371421a9f4d23aa75ce15a11f61942b8b4"
+    }
+  ]
+}

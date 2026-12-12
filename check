@@ -2,7 +2,7 @@
 # Run one project in isolation. The same entry point runs in GitHub Actions.
 set -euo pipefail
 root=$(cd "$(dirname "$0")" && pwd -P)
-cases=(wire quant ai ee calendar transforms nested photometry retries transcripts)
+cases=(wire quant ai ee calendar transforms nested photometry retries transcripts m4)
 if [[ $# != 1 ]]; then
     echo "Usage: ./check {all|${cases[*]}}" >&2
     exit 2
@@ -21,7 +21,11 @@ if [[ $valid != true ]]; then
     echo "Unknown project: $1" >&2
     exit 2
 fi
-cd "$root/advances/$1"
+if [[ $1 == m4 ]]; then
+    cd "$root/advances/transforms"
+else
+    cd "$root/advances/$1"
+fi
 echo "Checking $1"
 export PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1
 unset PYTHONPATH PYTHONOPTIMIZE PYTHONHOME
@@ -78,8 +82,16 @@ case "$1" in
     ee)
         install_env "$work/ee" -r "$root/projects/ee/requirements.txt"
         (cd "$root/projects/ee" && "$py" -m unittest discover -s tests -v)
-        "$py" -m unittest -v test_markers
+        "$py" -m unittest -v test_markers test_run2_markers test_run2_audit
         "$py" proof.py "$work/rebuilt"
+        sh "$root/projects/ee/prepare_run2.sh" "$work/source"
+        "$py" "$root/projects/ee/run2.py" "$work/source" > "$work/run2.json"
+        cmp "$work/run2.json" "$root/projects/ee/batch_evidence/run2.json"
+        for step in markers audit; do
+            "$py" "run2_$step.py" "$work/source" "$work/run2.lyrdb" > "$work/$step.json"
+            cmp "$work/$step.json" "evidence/run2_$step.json"
+        done
+        echo "Matched 43 public placements and 644 Metal5 components"
         ;;
     calendar)
         bash verify.sh
@@ -90,6 +102,34 @@ case "$1" in
         "$py" -m unittest -v test_replay
         "$py" demo.py
         "$py" verify_mlforecast.py
+        ;;
+    m4)
+        for tool in bsdtar Rscript; do
+            if ! command -v "$tool" >/dev/null; then
+                echo "Missing $tool. Install libarchive-tools and r-base-core on Ubuntu." >&2
+                exit 1
+            fi
+        done
+        install_env "$work/forecast" numpy==2.3.5 openpyxl==3.1.5
+        export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+        "$py" -m unittest -v test_m4_fit test_m4_score
+        "$py" m4_fetch.py "$work/m4" --train-only
+        "$py" m4_fit.py "$work/m4/train.csv" "$work/fitted"
+        "$py" m4_fetch.py "$work/m4"
+        "$py" m4_score.py "$work/m4" --refit "$work/fitted" --check
+        "$py" - > "$work/reference.csv" <<'PY'
+import csv
+import json
+import sys
+from pathlib import Path
+
+scores = json.loads(Path("scores.json").read_text())["scores"]
+rows = csv.writer(sys.stdout)
+rows.writerow(["method", "sMAPE", "MASE", "OWA"])
+for name in ("model", "naive2", "entry_238", "entry_118"):
+    rows.writerow([name, *(scores[name][k] for k in ("smape", "mase", "owa"))])
+PY
+        Rscript --vanilla verify_m4.R "$work/m4" forecasts.csv "$work/reference.csv"
         ;;
     nested)
         for version in 1.5.6 2.0.1; do

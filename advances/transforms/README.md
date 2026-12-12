@@ -1,80 +1,47 @@
-# Recursive forecasts with a changing scale
+# M4 Hourly, 414 series and 19,872 forecasts
 
-For [MLForecast #843](https://github.com/Nixtla/mlforecast/issues/843), can a fixed linear model recover the predictions from a fresh transfer at every origin without rereading every prefix? **Yes on the tested panels, with an important rounding caveat.** The ordered calculation matched all 254 scaled forecasts. The stable default differed on five forecasts involving a repeated decimal. This is a standalone experiment for maintainers. It leaves MLForecast unchanged.
+I forecast the next 48 hours for every series in [M4 Hourly](https://github.com/Mcompetitions/M4-methods/blob/6c1067e5a57161249b17289a565178dc7a3fb3ca/README.md). My recursive blend scored **0.370921 OWA**, 9.44% below the best hourly submission when I rescored its archived forecasts. Lower is better.
 
-## Try it offline
+I published the [evaluation plan](https://github.com/Arnav66692/failure-replays/commit/db0eafe7d9d791fa1eccd7d1e90f2d8e397f8504) and then [froze every forecast](https://github.com/Arnav66692/failure-replays/commit/fb246da41ffd5ac707707f6bfeb93f432979ec6c) before retrieving the test file and published scores for this run. The competition had already closed and the answers were public. This is a retrospective comparison on one frequency group. I did not enter M4.
 
-Run in this directory with Python 3.12 or newer. No third-party packages are needed for these commands.
+| Forecast | sMAPE (%) | MASE | OWA |
+|---|---:|---:|---:|
+| [My blend](forecasts.csv) | **8.225806** | **0.705032** | **0.370921** |
+| [238, Doornik, Hendry and Castle][238] | 8.912830 | 0.800639 | 0.409567 |
+| [118, Smyl][118] | 9.328443 | 0.893046 | 0.440163 |
+| [Repeat 24 hours][day] | 13.912273 | 1.193210 | 0.627503 |
+| Repeat 168 hours | 12.695383 | 2.867223 | 0.943880 |
+| [Official Naive2][naive2] | 18.382878 | 2.395040 | 1.000000 |
+| Last value | 43.002987 | 11.607687 | 3.592924 |
 
-```sh
-python3 -B demo.py
-python3 -B -m unittest -v
-python3 -B demo.py --benchmark
-```
+I followed the organizers’ [error definitions][errors] and [aggregation][owa]. OWA averages the ratios of mean sMAPE and mean MASE to Naive2. Each series has equal weight. MASE uses the training mean absolute difference at lag 24.
 
-For series `a`, origin 8, target 11, freezing the first scale gives **26.543313**. Both full recomputation and online replay give **26.166061**. Over three unequal series, the frozen control misses 159 of 162 targets. Online replay misses none. The [18 tests](test_replay.py) include a sequence that records every index read, checks for future leakage, exact row budgets and a numerical boundary that changes a prediction by one unit.
+The [workbook] uses three-decimal sMAPE and MASE as inputs to OWA. Using that convention, my score was 0.370921, below [all 49 numeric entries](scores.json#L76). The best was 0.409648 and the median was 0.794391. I excluded ten named benchmarks from that count. The table uses unrounded inputs.
 
-## Compare with MLForecast
+My sMAPE was lower than Naive2 on 341 series, higher on 73 and tied on none. Resampling whole series 10,000 times gave a 95% percentile range of 0.3363 to 0.4100 for OWA. In an **exploratory** paired comparison with 238, I won 287 series on sMAPE, lost 127 and tied none. The OWA difference was −0.03865, with a paired range of −0.04954 to −0.02787. These ranges ignore dependence between series.
 
-[Saved API run](results.json) · [Source review and method](RESEARCH.md) · [Runner](verify_mlforecast.py)
+## Reproduce it
 
-Counts below are disagreements with `transfer(history).predict(h)` at the final step. Stock uses the issue's NumPy `isclose` defaults. Both replay modes must match within absolute error `1e-9` and zero relative tolerance, except for the five explicitly tested stable-mode discrepancies. The original plain and first-difference controls matched on 43/43 and 40/40 targets.
+Run `./check m4` at the repository root with `uv`, `bsdtar` and base R installed. On Ubuntu the latter two are in `libarchive-tools` and `r-base-core`. The check uses a temporary directory and needs network access.
 
-| Synthetic panel | h | Targets | Stock misses | Stable misses | Ordered misses |
-|---|---:|---:|---:|---:|---:|
-| Issue, lag 1 | 2 | 43 | 40 | 0 | 0 |
-| Issue, first difference then scaling | 2 | 40 | 37 | 0 | 0 |
-| Shuffled level shifts, lags 1 and 7, rolling mean of 3 | 3 | 76 | 64 | 0 | 0 |
-| Same with first differences | 3 | 73 | 64 | 0 | 0 |
-| Repeated 19.99 then changing values, lag 1 | 2 | 22 | 9 | 5 | 0 |
+1. [Fetch](m4_fetch.py) only the pinned [training rows][train]. [Refit](m4_fit.py) without seeing the held-out data.
+2. Fetch the [test rows][test], workbook and archived forecasts. [Score](m4_score.py) the committed CSV, verify the [lock](lock.json) and compare with [saved results](scores.json). The refit may differ by one four-decimal rounding unit across linear algebra libraries. My repeat run matched byte for byte.
+3. [Recalculate in base R](verify_m4.R) for the blend, Naive2, 238 and 118. Python and R agreed to 12 significant digits on my run.
 
-To repeat, use Git and uv with internet access for the public checkout and dependencies. The runner checks the imported source revision and rejects changes to its package directory.
+## What I tested
 
-```sh
-scratch="$(mktemp -d)"
-git clone --quiet --filter=blob:none https://github.com/Nixtla/mlforecast.git "$scratch/upstream"
-git -C "$scratch/upstream" checkout --detach 33d080b847fa2937a4f81693461f679fc6087f0e
-uv venv --python 3.12 "$scratch/venv"
-py="$scratch/venv/bin/python"
-uv pip install --python "$py" -r requirements.txt -e "$scratch/upstream"
-"$py" -B verify_mlforecast.py > "$scratch/results.json"
-```
+I used the last six 48-hour training blocks to choose lag sets, transformations, ridge penalties and blending weights. Each block used only earlier values. I retained 16 models, including daily and weekly repeats and autoregressions on levels, differences and logs. For each series, I weighted paths by the inverse fourth power of geometric mean loss across the six blocks. The loss was `(sMAPE / 12 + MASE) / 2`. The [saved validation scores](lock.json) cover the retained candidates and five blending powers over the final three blocks. I used those scores for selection.
 
-## Cost of replay
+The blend determines accuracy. [Replay](replay.py) updates scaling statistics as the training prefix grows. Across seven origins it processed 1,060,086 scaler inputs versus 6,168,666 for recomputation. Rerunning all 2,225,664 model steps with the same coefficients and fresh prefix statistics changed outputs by at most 8.03 × 10⁻⁸. Ridge fitting still reads each prefix.
 
-[Measured scaling](scaling.json) uses three histories of lengths N−3, N and N+3. Both paths execute the same fixed three-step model with first differences, lags 1 and 7 and a rolling mean of 3. Rows count observations supplied to history processing. The milliseconds are medians of three local runs of the standard-library implementations on Apple silicon, including result collection. They exclude training and data generation. These timings say nothing about MLForecast runtime.
+[Offline demo and MLForecast comparison](REPLAY.md) · [Floating-point limits](RESEARCH.md) · [Training tests](test_m4_fit.py) · [Scoring tests](test_m4_score.py)
 
-| N | Targets | Full rows | Online rows | Full ms | Online ms |
-|---:|---:|---:|---:|---:|---:|
-| 32 | 66 | 1,230 | 87 | 0.659 | 0.109 |
-| 64 | 162 | 5,598 | 183 | 1.958 | 0.261 |
-| 128 | 354 | 23,550 | 375 | 5.840 | 0.568 |
-| 256 | 738 | 96,318 | 759 | 17.958 | 1.182 |
-| 512 | 1,506 | 389,310 | 1,527 | 61.116 | 2.382 |
-
-At N=512 the online path additionally standardizes 10,542 cached lag values. Both paths execute 4,518 model steps. The [raw-unit oracle](reference.py) uses an equivalent affine formula and never standardizes individual lag values. The separate API run supplied 3,971 history rows to transfer across five scaled cases. Replay read 296 observations. These are logical counts, excluding preprocessing and internal array passes.
-
-## Reuse and limits
-
-```python
-from replay import Model, Work, replay
-
-model = Model(0.2, ((1, 0.4), (7, -0.15)), rolling=(3, 0.35), difference=True)
-work = Work()
-rows = list(
-    replay(
-        {"a": list(range(16)), "b": list(range(22))},
-        model,
-        h=3,
-        work=work,
-        core_mean=True,
-    )
-)
-```
-
-- Supply finite float64 observations in chronological order per series, with regular spacing. Positions start at zero. Each forecast uses observed data through `origin` and ends at `target = origin + h`. The last h observations supply positions only. A short series emits no forecasts.
-- [Replay](replay.py) uses fixed coefficients, local standardization, positive integer lags, one optional trailing mean at lag one and optional first differencing before scaling. Missing rows, pooled features, dynamic inputs, other transforms, arbitrary estimators and the special h=1 contract are outside this experiment.
-- The stable default uses running moments. `core_mean=True` also reproduces CoreForecast 0.0.20's mean summation order. Its maximum observed error on the 254 targets was 2.85e−14 or less. Neither mode guarantees universal floating-point agreement.
-- Near the unit-scale cutoff, each mode can recheck at most the first 32 cached transformed values. Total extra work is bounded by 528 sample visits per series. If a later origin falls in the ambiguity band, the generator raises `ValueError`. Discard partial output and use full recomputation for that series. The [research notes](RESEARCH.md) explain the cutoff and its limits.
-
-These are in-sample synthetic checks with fixed fitted coefficients. They establish no out-of-sample forecasting performance. No submission or contact was made. AI assistants helped with research, implementation, tests and review.
+[train]: https://github.com/Mcompetitions/M4-methods/blob/6c1067e5a57161249b17289a565178dc7a3fb3ca/Dataset/Train/Hourly-train.csv
+[test]: https://github.com/Mcompetitions/M4-methods/blob/6c1067e5a57161249b17289a565178dc7a3fb3ca/Dataset/Test/Hourly-test.csv
+[errors]: https://github.com/Mcompetitions/M4-methods/blob/6c1067e5a57161249b17289a565178dc7a3fb3ca/Benchmarks%20and%20Evaluation.R#L17-L36
+[owa]: https://github.com/Mcompetitions/M4-methods/blob/6c1067e5a57161249b17289a565178dc7a3fb3ca/Benchmarks%20and%20Evaluation.R#L148-L160
+[workbook]: https://github.com/Mcompetitions/M4-methods/blob/6c1067e5a57161249b17289a565178dc7a3fb3ca/Evaluation%20and%20Ranks.xlsx
+[day]: https://github.com/Mcompetitions/M4-methods/blob/6c1067e5a57161249b17289a565178dc7a3fb3ca/Point%20Forecasts/submission-sNaive.rar
+[naive2]: https://github.com/Mcompetitions/M4-methods/blob/6c1067e5a57161249b17289a565178dc7a3fb3ca/Point%20Forecasts/submission-Naive2.rar
+[238]: https://github.com/Mcompetitions/M4-methods/blob/6c1067e5a57161249b17289a565178dc7a3fb3ca/Point%20Forecasts/submission-238.rar
+[118]: https://github.com/Mcompetitions/M4-methods/blob/6c1067e5a57161249b17289a565178dc7a3fb3ca/Point%20Forecasts/submission-118.rar
