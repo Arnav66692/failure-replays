@@ -85,6 +85,81 @@ def _boundary_scale(prefix: list[float], center: float, ordered: bool) -> float:
     return sqrt(variance)
 
 
+class RunningScale:
+    """A prefix's moments, advanced only by observed transformed samples."""
+
+    def __init__(self, *, core_mean: bool = False) -> None:
+        self.ordered = _OrderedMean() if core_mean else None
+        self.prefix: list[float] = []
+        self.n = 0
+        self.mean = self.m2 = self.base = self.center = self.variance = 0.0
+
+    def add(self, x: float) -> None:
+        # Welford's update, centered on the first sample to limit roundoff.
+        if not self.n:
+            self.base = x
+        self.n += 1
+        if self.n <= TIE_LIMIT:
+            self.prefix.append(x)
+        delta = (x - self.base) - self.mean
+        self.mean += delta / self.n
+        self.m2 += delta * ((x - self.base) - self.mean)
+        self.center = self.base + self.mean
+        self.variance = self.m2 / self.n
+        if self.ordered is not None:
+            self.center = self.ordered.add(x, self.n)
+            # E[(X-c)^2] = Var(X) + (E[X]-c)^2. Keep the shifted
+            # mean split, since base + mean may erase a sub-ulp change.
+            shift = (self.base - self.center) + self.mean
+            self.variance += shift * shift
+        if not isfinite(self.variance):
+            raise ValueError("unrepresentable variance")
+
+    def parameters(self, work: Work) -> tuple[float, float]:
+        if not self.n:
+            raise ValueError("scaling requires a nonempty prefix")
+        scale = sqrt(self.variance)
+        # Bound exceptional work at the discontinuity in the unit-scale rule.
+        if abs(scale - float_info.epsilon) <= 8 * self.n * ulp(float_info.epsilon):
+            if self.n > TIE_LIMIT:
+                raise ValueError("ambiguous scale near epsilon, use full recomputation")
+            scale = _boundary_scale(self.prefix, self.center, self.ordered is not None)
+            work.boundary_rows += self.n
+        return self.center, 1.0 if scale < float_info.epsilon else scale
+
+
+def recursive_path(
+    model: Model,
+    h: int,
+    tail: Sequence[float],
+    level: float,
+    center: float,
+    scale: float,
+    work: Work,
+) -> list[float]:
+    """Use one origin's raw lag buffer and fixed scale to produce the entire path."""
+    if type(h) is not int or h < 1 or len(tail) < model.width:
+        raise ValueError("expected a positive horizon and sufficient lag history")
+    if not isfinite(scale) or scale <= 0:
+        raise ValueError("expected a finite, positive scale")
+    z = [(v - center) / scale for v in tail]
+    work.standardized_rows += len(z)
+    path = []
+    for _ in range(h):
+        out = model.intercept + fsum(w * z[-k] for k, w in model.lags)
+        if model.rolling is not None:
+            window, weight = model.rolling
+            out += weight * (fsum(z[-window:]) / window)
+        z.append(out)
+        raw = out * scale + center
+        level = level + raw if model.difference else raw
+        if not isfinite(level):
+            raise ValueError("nonfinite recursive prediction")
+        path.append(level)
+        work.model_steps += 1
+    return path
+
+
 def replay(
     panel: Mapping[str, Sequence[float]],
     model: Model,
@@ -101,11 +176,8 @@ def replay(
         if len(values) < width + model.difference + h:
             continue
         tail: deque[float] = deque(maxlen=width)
-        prefix: list[float] = []
-        ordered = _OrderedMean() if core_mean else None
+        moments = RunningScale(core_mean=core_mean)
         previous = None
-        n = 0
-        mean = m2 = 0.0
         for origin in range(len(values) - h):
             observed = float(values[origin])
             work.history_rows += 1
@@ -118,58 +190,11 @@ def replay(
                     continue
                 x = observed - previous
                 previous = observed
-
-            # Welford's update, centered on the first sample to limit roundoff.
-            if not n:
-                base = x
-            n += 1
-            if n <= TIE_LIMIT:
-                prefix.append(x)
+            moments.add(x)
             work.scaler_rows += 1
-            delta = (x - base) - mean
-            mean += delta / n
-            m2 += delta * ((x - base) - mean)
-            if not isfinite(m2):
-                raise ValueError(f"unrepresentable variance for {uid!r} at {origin}")
-            center = base + mean
-            variance = m2 / n
-            if ordered is not None:
-                center = ordered.add(x, n)
-                # E[(X-c)^2] = Var(X) + (E[X]-c)^2. Keep the shifted
-                # mean split, since base + mean may erase a sub-ulp change.
-                shift = (base - center) + mean
-                variance += shift * shift
-                if not isfinite(variance):
-                    raise ValueError(f"unrepresentable ordered mean for {uid!r}")
             tail.append(x)
             if len(tail) < width:
                 continue
-
-            # A new scale changes *all* the lags, including older observations.
-            scale = sqrt(variance)
-            # A rounding error here can change the effective scale by one.
-            # Bound the exceptional work even for adversarial constant streams.
-            if abs(scale - float_info.epsilon) <= 8 * n * ulp(float_info.epsilon):
-                if n > TIE_LIMIT:
-                    raise ValueError(
-                        "ambiguous scale near epsilon, use full recomputation"
-                    )
-                scale = _boundary_scale(prefix, center, ordered is not None)
-                work.boundary_rows += n
-            if scale < float_info.epsilon:
-                scale = 1.0
-            z = [(v - center) / scale for v in tail]
-            work.standardized_rows += len(z)
-            level = observed
-            for _ in range(h):
-                out = model.intercept + fsum(w * z[-k] for k, w in model.lags)
-                if model.rolling is not None:
-                    window, weight = model.rolling
-                    out += weight * (fsum(z[-window:]) / window)
-                z.append(out)  # Recursive values never enter the observation state.
-                raw = out * scale + center
-                level = level + raw if model.difference else raw
-                if not isfinite(level):
-                    raise ValueError(f"nonfinite prediction for {uid!r} at {origin}")
-                work.model_steps += 1
-            yield Forecast(uid, origin, origin + h, level)
+            center, scale = moments.parameters(work)
+            path = recursive_path(model, h, tail, observed, center, scale, work)
+            yield Forecast(uid, origin, origin + h, path[-1])
